@@ -6772,6 +6772,15 @@ const FIXTURES = [
 /* ═══════════ ผลการแข่งฤดูกาล 2026/27 ที่ผ่านมา ═══════════ */
 
 const SEED_RESULTS = [
+  ["2026-11-28","Manchester United",0,4,"Brentford"],
+  ["2026-11-28","Leeds United",3,0,"Coventry City"],
+  ["2026-11-28","Ipswich Town",2,2,"Aston Villa"],
+  ["2026-11-29","Everton",1,1,"Liverpool"],
+  ["2026-11-29","Sunderland",0,2,"Tottenham Hotspur"],
+  ["2026-11-29","Fulham",1,2,"Bournemouth"],
+  ["2026-11-29","Crystal Palace",2,3,"Hull City"],
+  ["2026-11-29","Brighton",0,1,"Newcastle United"],
+  ["2026-11-29","Arsenal",2,2,"Manchester City"],
   ["2026-11-27","Nottingham Forest",3,2,"Chelsea"],
   /* UCL นัด 5 — คนละรายการกับพรีเมียร์ลีก */
   ["2026-11-25","Sporting CP",2,2,"Manchester United"],
@@ -6904,6 +6913,8 @@ const SEED_VERSION = 22;
 /* ตัวจริง 11 คนที่ประกาศจริงของแต่ละนัด — key = "วันที่|ชื่อทีม"
    ชั้นที่แม่นที่สุดของประวัติตัวจริง เก็บทุกครั้งที่อัพเดทตัวจริงก่อนเตะ */
 const SEED_XI = {
+  "2026-11-29|Liverpool": { kit:"home", start:["Alisson", "Jeremie Frimpong", "Jeremy Jacquet", "Virgil van Dijk", "Milos Kerkez", "Dominik Szoboszlai", "Alexis Mac Allister", "Bradley Barcola", "Florian Wirtz", "Rio Ngumoha", "Alexander Isak"] },
+  "2026-11-29|Everton": { kit:"home", start:["Jordan Pickford", "Jake O'Brien", "Michael Keane", "Jarrad Branthwaite", "Vitaliy Mykolenko", "James Garner", "Hayden Hackney", "Tyler Dibling", "Kiernan Dewsbury-Hall", "Jack Grealish", "Thierno Barry"] },
   "2026-11-27|Chelsea": { kit:"third", start:["Emiliano Martínez", "Joshua Acheampong", "Wesley Fofana", "Moisés Caicedo", "Pep Chavarría", "Roméo Lavia", "Jordan Henderson", "Pedro Neto", "Cole Palmer", "Morgan Rogers", "Danny Welbeck"] },
   "2026-11-27|Nottingham Forest": { kit:"home", start:["Matz Sels", "Murillo", "Jair Cunha", "Nikola Milenković", "Neco Williams", "Daniel Muñoz", "James McAtee", "Xaver Schlager", "Morgan Gibbs-White", "Igor Jesus", "Liam Delap"] },
   "2026-11-25|Sporting CP": { kit:"home", start:["Kaique Pereira", "Iván Fresneda", "Eduardo Quaresma", "Gonçalo Inácio", "Maximiliano Araújo", "Issa Doumbia", "Sergi Altimira", "Silas Andersen", "Geny Catamo", "Luis Suárez", "Luis Guilherme"] },
