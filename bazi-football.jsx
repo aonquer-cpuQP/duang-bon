@@ -6772,6 +6772,14 @@ const FIXTURES = [
 /* ═══════════ ผลการแข่งฤดูกาล 2026/27 ที่ผ่านมา ═══════════ */
 
 const SEED_RESULTS = [
+  ["2026-12-03","Tottenham Hotspur",1,1,"Fulham"],
+  ["2026-12-05","Chelsea",3,0,"Liverpool"],
+  ["2026-12-05","Leeds United",2,1,"Ipswich Town"],
+  ["2026-12-05","Aston Villa",3,3,"Crystal Palace"],
+  ["2026-12-05","Bournemouth",0,2,"Hull City"],
+  ["2026-12-05","Manchester United",3,1,"Coventry City"],
+  ["2026-12-05","Nottingham Forest",0,0,"Brighton"],
+  ["2026-12-05","Brentford",1,1,"Manchester City"],
   ["2026-12-02","Manchester City",2,0,"Leeds United"],
   ["2026-12-02","Liverpool",2,1,"Sunderland"],
   ["2026-12-02","Hull City",1,1,"Nottingham Forest"],
@@ -6922,6 +6930,8 @@ const SEED_VERSION = 22;
 /* ตัวจริง 11 คนที่ประกาศจริงของแต่ละนัด — key = "วันที่|ชื่อทีม"
    ชั้นที่แม่นที่สุดของประวัติตัวจริง เก็บทุกครั้งที่อัพเดทตัวจริงก่อนเตะ */
 const SEED_XI = {
+  "2026-12-05|Liverpool": { kit:"home", start:["Alisson", "Ronald Araújo", "Jeremy Jacquet", "Virgil van Dijk", "Milos Kerkez", "Dominik Szoboszlai", "Alexis Mac Allister", "Victor Munoz", "Florian Wirtz", "Bradley Barcola", "Alexander Isak"] },
+  "2026-12-05|Chelsea": { kit:"home", start:["Emiliano Martínez", "Marco Palestra", "Joshua Acheampong", "Levi Colwill", "Pep Chavarría", "Roméo Lavia", "Moisés Caicedo", "Pedro Neto", "Cole Palmer", "Morgan Rogers", "Danny Welbeck"] },
   "2026-11-29|Manchester City": { kit:"home", start:["Gianluigi Donnarumma", "Matheus Nunes", "Abdukodir Khusanov", "Marc Guéhi", "Joško Gvardiol", "Ayyoub Bouaddi", "Elliot Anderson", "Iliman Ndiaye", "Enzo Fernández", "Jérémy Doku", "Erling Haaland"] },
   "2026-11-29|Arsenal": { kit:"home", start:["David Raya", "Jurriën Timber", "Ezri Konsa", "Gabriel Magalhães", "Riccardo Calafiori", "Mikel Merino", "Bruno Guimarães", "Noni Madueke", "Martin Ødegaard", "Christos Tzolis", "Kai Havertz"] },
   "2026-11-29|Tottenham Hotspur": { kit:"away", start:["Antonin Kinsky", "Archie Gray", "Jan Paul van Hecke", "Micky van de Ven", "Andy Robertson", "Rodrigo Bentancur", "Sandro Tonali", "Mohammed Kudus", "James Maddison", "Omar Marmoush", "Dominic Solanke"] },
@@ -7136,6 +7146,7 @@ const SEED_ODDS = [
   ["2026-12-05","Bournemouth","Hull City",1.38,4.92,7.28,1.59,2.25,-1.25,1.8,1.94],
   ["2026-12-05","Aston Villa","Crystal Palace",1.67,4.09,4.58,1.55,2.36,-0.75,1.8,1.94],
   ["2026-12-05","Chelsea","Liverpool",3.26,3.79,2.03,1.48,2.56,0.5,1.77,1.99],
+  ["2026-12-03","Tottenham Hotspur","Fulham",1.88,3.48,4.15,1.98,1.77,-0.5,1.83,1.9],
   ["2026-12-02","Newcastle United","Manchester United",2.34,3.71,2.75,1.54,2.39,0,1.72,2.04],
   ["2026-12-02","Brentford","Arsenal",3.55,3.57,2.01,1.71,2.06,0.5,1.79,1.95],
   ["2026-12-02","Bournemouth","Brighton",2.38,3.45,2.86,1.71,2.06,0,1.72,2.05],
@@ -7145,7 +7156,6 @@ const SEED_ODDS = [
   ["2026-12-02","Hull City","Nottingham Forest",4.31,3.57,1.82,1.96,1.79,0.5,1.95,1.79],
   ["2026-12-02","Chelsea","Crystal Palace",1.63,4.29,4.65,1.49,2.54,-0.75,1.75,2],
   ["2026-12-01","Coventry City","Ipswich Town",2.31,3.5,2.92,1.65,2.15,-0.25,1.97,1.78],
-  ["2026-12-03","Tottenham Hotspur","Fulham",1.71,3.79,4.5,1.73,2.03,-0.75,1.89,1.86],
   ["2026-11-29","Arsenal","Manchester City",2.03,3.71,3.36,1.61,2.24,-0.5,1.98,1.77],
   ["2026-11-29","Sunderland","Tottenham Hotspur",3.73,3.43,2,1.97,1.78,0.5,1.8,1.94],
   ["2026-11-29","Fulham","Bournemouth",2.8,3.36,2.43,1.79,1.95,0.25,1.72,2.05],
@@ -7282,6 +7292,7 @@ const ODDS_SEED_VERSION = 1;
            แปลว่าที่ข้อมูลเท่านี้ ทีมไหนเตะมุมมากน้อย ยังแยกไม่ออกจากความบังเอิญ
    ใบเหลือง โมเดลรายทีมชนะเล็กน้อยที่ K=12 (log loss 2.119 เทียบ 2.140) จึงใช้ K=12 */
 const SEED_SIDE = [
+  ["2026-12-03","Tottenham Hotspur","Fulham",5,1,1,2,0,0],
   ["2026-12-02","Newcastle United","Manchester United",4,3,3,3,0,0],
   ["2026-12-02","Brentford","Arsenal",3,3,1,2,0,0],
   ["2026-12-02","Bournemouth","Brighton",1,7,1,2,0,0],
