@@ -6772,6 +6772,10 @@ const FIXTURES = [
 /* ═══════════ ผลการแข่งฤดูกาล 2026/27 ที่ผ่านมา ═══════════ */
 
 const SEED_RESULTS = [
+  ["2026-12-12","Liverpool",0,0,"Leeds United"],
+  ["2026-12-12","Ipswich Town",0,3,"Newcastle United"],
+  ["2026-12-12","Fulham",0,2,"Brentford"],
+  ["2026-12-12","Manchester City",3,3,"Chelsea"],
   ["2026-12-03","Tottenham Hotspur",1,1,"Fulham"],
   ["2026-12-05","Chelsea",3,0,"Liverpool"],
   ["2026-12-05","Leeds United",2,1,"Ipswich Town"],
@@ -6930,6 +6934,12 @@ const SEED_VERSION = 22;
 /* ตัวจริง 11 คนที่ประกาศจริงของแต่ละนัด — key = "วันที่|ชื่อทีม"
    ชั้นที่แม่นที่สุดของประวัติตัวจริง เก็บทุกครั้งที่อัพเดทตัวจริงก่อนเตะ */
 const SEED_XI = {
+  "2026-12-12|Leeds United": { kit:"home", start:["James Trafford", "Nico Elvedi", "Tarik Muharemović", "James Justin", "Jayden Bogle", "Ethan Ampadu", "Ao Tanaka", "Gabriel Gudmundsson", "Harry Wilson", "Sean Longstaff", "Dominic Calvert-Lewin"] },
+  "2026-12-12|Liverpool": { kit:"home", start:["Alisson", "Joe Gomez", "Ronald Araújo", "Jeremy Jacquet", "Milos Kerkez", "Dominik Szoboszlai", "Treymaurice Nyoni", "Victor Munoz", "Florian Wirtz", "Cody Gakpo", "Alexander Isak"] },
+  "2026-12-12|Newcastle United": { kit:"third", start:["Lukas Hornicek", "Lewis Miley", "Malick Thiaw", "Dan Burn", "Lewis Hall", "Nico González", "Jacob Ramsey", "Jacob Murphy", "Joelinton", "Harvey Barnes", "Matias Fernandez-Pardo"] },
+  "2026-12-12|Ipswich Town": { kit:"home", start:["Christian Walton", "Abdoul Ouattara", "Issa Diop", "Dara O'Shea", "Jacob Greaves", "Leif Davis", "Saša Lukić", "Florentino Luis", "Abdul Fatawu", "Julio Enciso", "Emersonn"] },
+  "2026-12-12|Brentford": { kit:"away", start:["Caoimhin Kelleher", "Michael Kayode", "Sepp van den Berg", "Vitaly Janelt", "Keane Lewis-Potter", "Yehor Yarmoliuk", "Mamadou Sangare", "Mikkel Damsgaard", "Dango Ouattara", "Igor Thiago", "Jaidon Anthony"] },
+  "2026-12-12|Fulham": { kit:"home", start:["Bernd Leno", "Kenny Tete", "David Affengruber", "Jorge Cuenca", "Antonee Robinson", "Shea Charles", "Sander Berge", "Cesar Palacios", "Alex Iwobi", "Kevin", "Rodrigo Muniz"] },
   "2026-12-05|Liverpool": { kit:"home", start:["Alisson", "Ronald Araújo", "Jeremy Jacquet", "Virgil van Dijk", "Milos Kerkez", "Dominik Szoboszlai", "Alexis Mac Allister", "Victor Munoz", "Florian Wirtz", "Bradley Barcola", "Alexander Isak"] },
   "2026-12-05|Chelsea": { kit:"home", start:["Emiliano Martínez", "Marco Palestra", "Joshua Acheampong", "Levi Colwill", "Pep Chavarría", "Roméo Lavia", "Moisés Caicedo", "Pedro Neto", "Cole Palmer", "Morgan Rogers", "Danny Welbeck"] },
   "2026-11-29|Manchester City": { kit:"home", start:["Gianluigi Donnarumma", "Matheus Nunes", "Abdukodir Khusanov", "Marc Guéhi", "Joško Gvardiol", "Ayyoub Bouaddi", "Elliot Anderson", "Iliman Ndiaye", "Enzo Fernández", "Jérémy Doku", "Erling Haaland"] },
@@ -7146,16 +7156,16 @@ const SEED_ODDS = [
   ["2026-12-12","Liverpool","Leeds United",1.83,3.71,3.96,1.71,2.06,-0.5,1.79,1.95],
   ["2026-12-12","Ipswich Town","Newcastle United",3.51,3.57,2,1.66,2.14,0.5,1.79,1.96],
   ["2026-12-12","Fulham","Brentford",3.01,3.48,2.25,1.71,2.06,0.25,1.82,1.92],
-  ["2026-12-06","Tottenham Hotspur","Arsenal",3.83,3.46,1.94,1.84,1.89,0.5,1.82,1.9],
-  ["2026-12-06","Newcastle United","Sunderland",1.76,3.74,4.35,1.78,1.96,-0.5,1.73,2.03],
-  ["2026-12-06","Everton","Fulham",2.31,3.31,3.02,1.89,1.85,-0.25,1.96,1.79],
-  ["2026-12-05","Brentford","Manchester City",3.28,3.87,2,1.5,2.48,0.5,1.79,1.94],
-  ["2026-12-05","Nottingham Forest","Brighton",2.86,3.38,2.39,1.82,1.92,0.25,1.74,2.02],
-  ["2026-12-05","Manchester United","Coventry City",1.52,4.53,5.48,1.45,2.63,-1,1.78,1.97],
-  ["2026-12-05","Leeds United","Ipswich Town",1.44,4.62,6.57,1.67,2.12,-1.25,1.94,1.79],
-  ["2026-12-05","Bournemouth","Hull City",1.38,4.92,7.28,1.59,2.25,-1.25,1.8,1.94],
-  ["2026-12-05","Aston Villa","Crystal Palace",1.67,4.09,4.58,1.55,2.36,-0.75,1.8,1.94],
-  ["2026-12-05","Chelsea","Liverpool",3.26,3.79,2.03,1.48,2.56,0.5,1.77,1.99],
+  ["2026-12-06","Tottenham Hotspur","Arsenal",3.83,3.54,1.94,1.76,1.99,0.5,1.84,1.9],
+  ["2026-12-06","Newcastle United","Sunderland",1.72,3.64,4.87,2.01,1.75,-0.75,1.89,1.85],
+  ["2026-12-06","Everton","Fulham",2.23,3.22,3.26,2.09,1.69,-0.25,1.88,1.87],
+  ["2026-12-05","Brentford","Manchester City",3.35,3.87,1.98,1.46,2.6,0.5,1.81,1.92],
+  ["2026-12-05","Nottingham Forest","Brighton",3.06,3.27,2.34,2.02,1.74,0.25,1.77,1.99],
+  ["2026-12-05","Manchester United","Coventry City",1.6,4.2,5.05,1.5,2.49,-1,1.97,1.8],
+  ["2026-12-05","Leeds United","Ipswich Town",1.42,4.62,7.15,1.74,2.02,-1.25,1.93,1.82],
+  ["2026-12-05","Bournemouth","Hull City",1.34,4.97,8.56,1.7,2.07,-1.5,1.99,1.76],
+  ["2026-12-05","Aston Villa","Crystal Palace",1.57,4.33,5.33,1.51,2.44,-1,1.89,1.86],
+  ["2026-12-05","Chelsea","Liverpool",3.34,3.8,2.01,1.49,2.51,0.5,1.78,1.96],
   ["2026-12-03","Tottenham Hotspur","Fulham",1.88,3.48,4.15,1.98,1.77,-0.5,1.83,1.9],
   ["2026-12-02","Newcastle United","Manchester United",2.34,3.71,2.75,1.54,2.39,0,1.72,2.04],
   ["2026-12-02","Brentford","Arsenal",3.55,3.57,2.01,1.71,2.06,0.5,1.79,1.95],
@@ -7302,6 +7312,16 @@ const ODDS_SEED_VERSION = 1;
            แปลว่าที่ข้อมูลเท่านี้ ทีมไหนเตะมุมมากน้อย ยังแยกไม่ออกจากความบังเอิญ
    ใบเหลือง โมเดลรายทีมชนะเล็กน้อยที่ K=12 (log loss 2.119 เทียบ 2.140) จึงใช้ K=12 */
 const SEED_SIDE = [
+  ["2026-12-06","Tottenham Hotspur","Arsenal",3,3,2,1,0,0],
+  ["2026-12-06","Newcastle United","Sunderland",16,0,3,3,1,0],
+  ["2026-12-06","Everton","Fulham",11,5,1,2,0,0],
+  ["2026-12-05","Brentford","Manchester City",7,4,1,1,0,0],
+  ["2026-12-05","Nottingham Forest","Brighton",5,4,1,2,0,0],
+  ["2026-12-05","Manchester United","Coventry City",4,5,1,2,0,0],
+  ["2026-12-05","Leeds United","Ipswich Town",3,2,2,3,0,0],
+  ["2026-12-05","Bournemouth","Hull City",13,2,1,2,0,0],
+  ["2026-12-05","Aston Villa","Crystal Palace",12,0,1,5,0,0],
+  ["2026-12-05","Chelsea","Liverpool",7,3,4,5,0,1],
   ["2026-12-03","Tottenham Hotspur","Fulham",5,1,1,2,0,0],
   ["2026-12-02","Newcastle United","Manchester United",4,3,3,3,0,0],
   ["2026-12-02","Brentford","Arsenal",3,3,1,2,0,0],
