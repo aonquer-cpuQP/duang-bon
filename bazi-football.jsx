@@ -1711,7 +1711,7 @@ export default function App() {
       const r = analyseMatch(H, A2, { date:f.date, time:f.time, dur:115 }, cache);
       if (!r) continue;
       todo.push({ ...makePrediction({ ...r, thaiDate:f.date, thaiTime:f.time,
-        elo: eloPack(elo, f.home, f.away, r.gap, rate), rate, auto:true }),
+        elo: eloPack(elo, f.home, f.away, r.gap, rate), rate, auto:true, results }),
         lineupSource: "confirmed" });
     }
     if (!todo.length) return;
@@ -1922,8 +1922,9 @@ const Shell = ({ children }) => (
    คีย์ใช้ "วันที่ไทย" ของตารางแข่ง ไม่ใช่วันที่ที่สนาม
    เพราะผลการแข่งที่บันทึกไว้ใช้วันที่ไทย ถ้าใช้วันที่สนามคู่ที่เตะหลังเที่ยงคืน
    (18% ของทั้งฤดูกาล) จะจับคู่กับผลไม่ติดเลยตลอดไป */
-function makePrediction({ A, B, day, local, gap, travel, thaiDate, thaiTime, elo, rate, auto }) {
+function makePrediction({ A, B, day, local, gap, travel, thaiDate, thaiTime, elo, rate, auto, results }) {
   const bothXI = A.hasLineup && B.hasLineup;
+  const lb = leagueBase(leagueBook(results), A.team.name, B.team.name, local.date, travel ? travel.effect : 0);
   return {
     id: `${thaiDate}|${A.team.name}|${B.team.name}`,
     savedAt: new Date().toISOString(),
@@ -1947,6 +1948,9 @@ function makePrediction({ A, B, day, local, gap, travel, thaiDate, thaiTime, elo
     elo: elo ? { ra:+elo.ra.toFixed(1), rb:+elo.rb.toFixed(1),
       pure:{home:+elo.pure.home.toFixed(4),draw:+elo.pure.draw.toFixed(4),away:+elo.pure.away.toFixed(4)},
       mixed:{home:+elo.mixed.home.toFixed(4),draw:+elo.mixed.draw.toFixed(4),away:+elo.mixed.away.toFixed(4)} } : null,
+    /* คะแนนคู่ขนาน เจ้าบ้าน+ฟอร์ม+อันดับ ณ ตอนบันทึก */
+    base: lb && lb.ready ? { score:+lb.score.toFixed(4), pick:lb.pick, warn:lb.warn,
+      form:[lb.h.form, lb.a.form], rank:[lb.h.rank, lb.a.rank] } : null,
     rate,
     weights: { squad:W_SQUAD, mgr:W_MGR, kit:W_KIT, harmony:W_HARMONY, triple:W_TRIPLE, travel:W_TRAVEL, home:W_HOME },
     version: PRESET_VERSION,
@@ -2094,8 +2098,8 @@ function MatchSummary({ A, B, V, gap, day, local, fx, results, cA, cB, ready }) 
   const mp = marketProbs(raw);
   const mg = useMemo(() => mp ? marketGrid(mp) : null, [key, mp && mp.pH]);
   const po = useMemo(() => poissonForecast(computePoisson(results || []), hName, aName), [results, hName, aName]);
-  const base = useMemo(() => mg || (po ? scoreGrid(po.lh, po.la) : null), [mg, po]);
-  const tg = useMemo(() => base ? tiltedGrid(base, gap) : null, [base, gap]);
+  const grid0 = useMemo(() => mg || (po ? scoreGrid(po.lh, po.la) : null), [mg, po]);
+  const tg = useMemo(() => grid0 ? tiltedGrid(grid0, gap) : null, [grid0, gap]);
   const sm = useMemo(() => sideModel(), []);
   const sf = useMemo(() => sideForecast(sm, hName, aName), [sm, hName, aName]);
   const schools = useMemo(() => schoolResults(A, B, day, local, gap), [A, B, day, local, gap]);
@@ -2114,8 +2118,12 @@ function MatchSummary({ A, B, V, gap, day, local, fx, results, cA, cB, ready }) 
   const mFav = mg ? (mg.pH >= mg.pA ? (mg.pH >= mg.pD ? "H" : "D") : (mg.pA >= mg.pD ? "A" : "D")) : null;
   const omenFav = V.tie ? null : (V.winner === A ? "H" : "A");
   const top = tg ? tg.top[0] : null;
+  const book = useMemo(() => leagueBook(results), [results]);
+  const base = leagueBase(book, hName, aName, (local && local.date) || fx.date, B.travel ? B.travel.effect : 0);
 
   const lines = [];
+  if (base && base.ready) lines.push(`เจ้าบ้าน+ฟอร์ม+อันดับ ทาย ${base.pick > 0 ? hName : aName} ชนะ (${base.level})`
+    + (base.warn ? " · ทิศเดินทางขัด ระวัง" : ""));
   if (mg) lines.push(mFav === "D" ? `ตลาดมองว่าสูสี เสมอมีโอกาสสูงสุด ${pct(mg.pD)}`
       : `ตลาดให้ ${mFav === "H" ? hName : aName} เป็นต่อ ชนะ ${pct(mFav === "H" ? mg.pH : mg.pA)}`);
   lines.push((V.tie ? "ดวงรวมสูสี ไม่เข้าข้างใคร" : `ดวงรวมเข้าทาง ${V.winner.team.name} ห่าง ${Math.abs(gap).toFixed(2)} แต้ม`)
@@ -2159,6 +2167,8 @@ function MatchSummary({ A, B, V, gap, day, local, fx, results, cA, cB, ready }) 
         </p>
       )}
     </section>
+
+    <BaseCard b={base} hName={hName} aName={aName} cA={cA} cB={cB} mFav={mFav} omenFav={omenFav} />
 
     {/* ── ตาราง 1: คะแนนแต่ละศาสตร์ ── */}
     <Card title="คะแนนแต่ละศาสตร์" note="บวก = ดวงหนุน">
@@ -2372,7 +2382,7 @@ function Compare({ day, local, fx, setFixture, teams, cache, results, prediction
           onSave={(elo)=>onSavePredict(makePrediction({
             A, B, day, local, gap, travel,
             thaiDate: fx.date, thaiTime: fx.time,
-            elo, rate: fx.omenRate ?? OMEN_RATE_DEFAULT, auto:false,
+            elo, rate: fx.omenRate ?? OMEN_RATE_DEFAULT, auto:false, results,
           }))} />
       </Fold>
 
@@ -7646,6 +7656,151 @@ function tiltedGrid(mg, omenGap, k = OMEN_TILT_K) {
   return scoreGrid(mg.lh * Math.exp(k*z), mg.la * Math.exp(-k*z));
 }
 
+/* ═══════════ ตัวหลัก: เจ้าบ้าน + ฟอร์ม 5 นัด + อันดับตาราง (คะแนนคู่ขนาน) ═══════════
+   วิ่งคู่กับสูตรดวงเดิม ไม่ถูกบวกเข้าคะแนนรวม และไม่แตะราคาตลาด · ตัดสินตอนจบฤดูกาล
+   คะแนน = 0.5 (เจ้าบ้าน) + ครึ่งหนึ่งของ (ผลต่างฟอร์ม/SD + ผลต่างอันดับ/SD) · บวก = เจ้าบ้าน
+   ค่าคงที่ล็อกไว้จากข้อมูลถึง 14 ธ.ค. 2569 (100 นัดที่ทั้งสองทีมเตะแล้วอย่างน้อย 5 นัด) ห้ามปรับกลางฤดูกาล
+   ใช้เฉพาะผลของวันก่อนหน้านัดนั้น จึงย้อนดูนัดเก่าได้โดยไม่เห็นอนาคต */
+const BASE_HOME = 0.5, BASE_SD_FORM = 4.7845, BASE_SD_RANK = 7.722, BASE_MIN = 5;
+const BASE_LIVE_FROM = "2026-12-16";   /* นัดตั้งแต่วันนี้คือการทดสอบจริง ก่อนหน้านี้ใช้ออกแบบกฎ */
+const PL_CLUBS = [...new Set(FIXTURES.flatMap(f => [f.home, f.away]))].sort();
+
+function leagueBook(results) {
+  const pl = new Set(PL_CLUBS), seen = new Set();
+  const games = (results || []).filter(g => g && g.date && pl.has(g.home) && pl.has(g.away)
+      && Number.isFinite(+g.hg) && Number.isFinite(+g.ag))
+    .slice().sort((a, b) => a.date.localeCompare(b.date))
+    /* คู่เดียวกันเหย้า-เยือนเตะได้ครั้งเดียวต่อฤดูกาล กันผลซ้ำที่กรอกเองคนละวัน */
+    .filter(g => { const k = g.home + "|" + g.away; if (seen.has(k)) return false; seen.add(k); return true; });
+  const memo = {};
+  const at = (date) => {
+    let n = 0; while (n < games.length && games[n].date < date) n++;
+    if (memo[n]) return memo[n];
+    const t = {}; for (const c of PL_CLUBS) t[c] = { pts:0, gd:0, gf:0, last:[] };
+    for (const g of games.slice(0, n)) for (const [me, a, b] of [[g.home, +g.hg, +g.ag], [g.away, +g.ag, +g.hg]]) {
+      const p = a > b ? 3 : a === b ? 1 : 0;
+      t[me].pts += p; t[me].gd += a - b; t[me].gf += a; t[me].last.push(p);
+    }
+    PL_CLUBS.slice().sort((x, y) => t[y].pts - t[x].pts || t[y].gd - t[x].gd || t[y].gf - t[x].gf)
+      .forEach((c, i) => { t[c].rank = i + 1; });
+    return (memo[n] = t);
+  };
+  return { games, at };
+}
+
+/* travelEffect = ผลทิศเดินทางต่อทีมเยือน (บวก = หนุนทีมเยือน) ใช้เตือนเท่านั้น ไม่เข้าคะแนน */
+function leagueBase(book, home, away, date, travelEffect) {
+  const t = book && date ? book.at(date) : null;
+  if (!t || !t[home] || !t[away]) return null;
+  const side = (c) => ({ rank:t[c].rank, pts:t[c].pts, played:t[c].last.length,
+    last:t[c].last.slice(-5), form:t[c].last.slice(-5).reduce((x, y) => x + y, 0) });
+  const h = side(home), a = side(away);
+  if (Math.min(h.played, a.played) < BASE_MIN) return { ready:false, h, a };
+  const score = BASE_HOME + ((h.form - a.form) / BASE_SD_FORM + (a.rank - h.rank) / BASE_SD_RANK) / 2;
+  const pick = score >= 0 ? 1 : -1, m = Math.abs(score);
+  const tr = Math.abs(travelEffect || 0) > 0.01 ? -Math.sign(travelEffect) : 0;
+  return { ready:true, h, a, score, pick, level: m >= 1.5 ? "ชัด" : m >= 0.5 ? "ปานกลาง" : "สูสี",
+    travel: tr, warn: tr !== 0 && tr !== pick };
+}
+/* ทิศเดินทางของนัดใดก็ได้จากชื่อทีมกับวันสนาม (กิ่งวันไม่ขึ้นกับเวลาเตะ) */
+function travelEffectOf(home, away, date) {
+  const r = travelRead({ venue:VENUES[away] }, { venue:VENUES[home] }, fourPillars(date, "15:00"));
+  return r ? r.effect : 0;
+}
+
+/* ความแม่นย้อนหลังของตัวหลัก เทียบตลาดกับทายเจ้าบ้านในนัดชุดเดียวกัน (ตัดนัดเสมอออก นับแยกไว้) */
+function baseRecord(book) {
+  const blank = () => ({ n:0, draw:0, base:0, home:0, mkN:0, mk:0, mkBase:0, okN:0, ok:0, warnN:0, warn:0 });
+  const out = { live:blank(), design:blank() };
+  for (const g of book.games) {
+    const b = leagueBase(book, g.home, g.away, g.date, travelEffectOf(g.home, g.away, g.date));
+    if (!b || !b.ready) continue;
+    const o = out[g.date >= BASE_LIVE_FROM ? "live" : "design"];
+    const y = Math.sign(+g.hg - +g.ag);
+    if (!y) { o.draw++; continue; }
+    const hit = b.pick === y ? 1 : 0;
+    o.n++; o.base += hit; o.home += y > 0 ? 1 : 0;
+    const mp = marketProbs(ODDS_BY.get(g.date + "|" + g.home));
+    if (mp) { o.mkN++; o.mk += (mp.pH >= mp.pA ? 1 : -1) === y ? 1 : 0; o.mkBase += hit; }
+    if (b.travel) { if (b.warn) { o.warnN++; o.warn += hit; } else { o.okN++; o.ok += hit; } }
+  }
+  return out;
+}
+
+const FORM_TH = { 3:["ช", "var(--good)"], 1:["ส", "var(--muted)"], 0:["พ", "var(--bad)"] };
+const FormDots = ({ last }) => (
+  <span className="inline-flex gap-1">
+    {last.map((p, i) => <span key={i} className="text-[12px]" style={{ color:FORM_TH[p][1] }}>{FORM_TH[p][0]}</span>)}
+  </span>
+);
+
+function BaseCard({ b, hName, aName, cA, cB, mFav, omenFav }) {
+  if (!b) return null;
+  const hc = teamCode(hName), ac = teamCode(aName);
+  const nm = (s) => s > 0 ? hName : aName, col = (s) => s > 0 ? cA : cB;
+  const same = (f) => f === "D" || f == null ? null : (f === "H" ? 1 : -1) === b.pick;
+  const cmp = [["ตลาด", same(mFav)], ["ดวงรวม", same(omenFav)]];
+  return (
+    <Card title="เจ้าบ้าน + ฟอร์ม + อันดับ" note="คู่ขนาน ไม่เข้าคะแนนดวง">
+      {b.ready && (
+        <p className="text-[17px] mb-1" style={{ color:"var(--text-strong)" }}>
+          ทาย <span style={{ color:col(b.pick) }}>{nm(b.pick)}</span> ชนะ
+          <span className="text-[13px] ml-2" style={{ color:"var(--text-2)" }}>{b.level} ({sgn(b.score)})</span>
+        </p>
+      )}
+      <table className="w-full">
+        <thead><tr><TH></TH><TH right w="112px"><span style={{ color:cA }}>{hc}</span></TH>
+          <TH right w="112px"><span style={{ color:cB }}>{ac}</span></TH></tr></thead>
+        <tbody>
+          <tr><TD>ฟอร์ม 5 นัด</TD><TD right><FormDots last={b.h.last} /></TD><TD right><FormDots last={b.a.last} /></TD></tr>
+          <tr><TD>แต้มจาก 5 นัด</TD><TD right>{b.h.form}</TD><TD right>{b.a.form}</TD></tr>
+          <tr><TD>อันดับ (แต้ม)</TD><TD right>{b.h.rank} ({b.h.pts})</TD><TD right>{b.a.rank} ({b.a.pts})</TD></tr>
+        </tbody>
+      </table>
+      {!b.ready ? (
+        <p className="text-[12px] mt-2" style={{ color:"var(--muted)" }}>รอให้ทั้งสองทีมเตะครบ {BASE_MIN} นัดก่อนจึงจะทาย</p>
+      ) : (<>
+        <p className="text-[13px] mt-2" style={{ color:"var(--text)" }}>
+          {cmp.map(([l, v]) => l === "ตลาด" && mFav == null ? "ยังไม่มีราคาตลาด"
+            : `${l}${v == null ? "ไม่เลือกข้าง" : v ? "ชี้ทีมเดียวกัน" : "ชี้อีกทีม"}`).join(" · ")}
+        </p>
+        {b.warn && (
+          <p className="text-[12px] mt-2 px-2.5 py-1.5 rounded-lg" style={{ background:"var(--warn-bg)", color:"var(--warn)" }}>
+            ระวัง ทิศเดินทางชี้ไปทาง {nm(b.travel)} ขัดกับคะแนนนี้
+          </p>
+        )}
+        <p className="text-[12px] mt-2 leading-relaxed" style={{ color:"var(--muted)" }}>
+          ใช้ผลก่อนวันแข่งเท่านั้น · เจ้าบ้านได้ +{BASE_HOME} · ไม่ทายผลเสมอ · ดูความแม่นเทียบตลาดได้ในแท็บสถิติ
+        </p>
+      </>)}
+    </Card>
+  );
+}
+
+function BaseRecordCard({ results }) {
+  const r = useMemo(() => baseRecord(leagueBook(results)), [results]);
+  const cell = (k, n) => n ? `${k}/${n} (${pct(k / n)})` : "—";
+  const L = r.live, D = r.design;
+  return (
+    <Card title="ความแม่นของเจ้าบ้าน + ฟอร์ม + อันดับ" note="ไม่นับนัดเสมอ">
+      <table className="w-full">
+        <thead><tr><TH></TH><TH right w="104px">ตั้งแต่ 16 ธ.ค.</TH><TH right w="104px">ก่อนหน้า</TH></tr></thead>
+        <tbody>
+          <tr><TD strong>คะแนนนี้</TD><TD right strong>{cell(L.base, L.n)}</TD><TD right>{cell(D.base, D.n)}</TD></tr>
+          <tr><TD>ตลาด</TD><TD right>{cell(L.mk, L.mkN)}</TD><TD right>{cell(D.mk, D.mkN)}</TD></tr>
+          <tr><TD>ทายเจ้าบ้านทุกนัด</TD><TD right>{cell(L.home, L.n)}</TD><TD right>{cell(D.home, D.n)}</TD></tr>
+          <tr><TD>เมื่อทิศเดินทางตรงกัน</TD><TD right>{cell(L.ok, L.okN)}</TD><TD right>{cell(D.ok, D.okN)}</TD></tr>
+          <tr><TD>เมื่อทิศเดินทางขัดกัน</TD><TD right>{cell(L.warn, L.warnN)}</TD><TD right>{cell(D.warn, D.warnN)}</TD></tr>
+          <tr><TD color="var(--muted)">นัดที่จบเสมอ</TD><TD right color="var(--muted)">{L.draw}</TD><TD right color="var(--muted)">{D.draw}</TD></tr>
+        </tbody>
+      </table>
+      <p className="text-[12px] mt-2.5 leading-relaxed" style={{ color:"var(--muted)" }}>
+        ช่องก่อนหน้าคือข้อมูลที่ใช้ออกแบบคะแนนนี้ จึงมักดูดีเกินจริง ให้ตัดสินจากช่องตั้งแต่ 16 ธ.ค. เท่านั้น
+      </p>
+    </Card>
+  );
+}
+
 /* ═══════════ บันทึกคำทำนายและวัดความแม่น ═══════════ */
 const PREDICT_KEY = "bazi:predictions";
 
@@ -8287,6 +8442,8 @@ function StatsTab({ teams, fx, cache = {}, results, ratings = [], cards = [], on
     <div className="px-4 space-y-3">
       <AccuracyPanel predictions={predictions} onRemovePredict={onRemovePredict} />
 
+      <BaseRecordCard results={results} />
+
       {ranked.length > 0 && (
         <Card title="ตาราง Elo" note={`จาก ${results.length} นัด · เริ่มต้น ${ELO_START}`}>
           <table className="w-full">
@@ -8513,10 +8670,11 @@ function SeasonTab({ teams, results, predictions, onPick, fixtures, label }) {
   const played = new Set((results||[]).map(g=>`${g.date}|${g.home}`));
   const predicted = new Set((predictions||[]).map(p=>`${p.date}|${p.home}`));
   const slugOf = (name) => teams.find(t=>t.name===name)?.slug;
+  const book = useMemo(() => leagueBook(results), [results]);
 
   /* นัดที่แข่งไปแล้วอยู่ในผลการแข่ง ไม่ได้อยู่ในตารางล่วงหน้า จึงต้องรวมเข้ามาเอง */
   const extra = fixtures ? [] : (results||[])
-    .filter(g => g && g.home && g.away && !FX.some(f => f.date===g.date && f.home===g.home))
+    .filter(g => g && g.home && g.away && !FX.some(f => f.home===g.home && (f.date===g.date || matchKeyDate(f, VENUES)===g.date)))
     .map(g => ({ date:g.date, time:"", home:g.home, away:g.away, done:true,
                  id:`r_${g.date}_${g.home}`.replace(/\s+/g,"") }));
   const ALL = [...extra, ...FX].sort((a,b)=>
@@ -8568,9 +8726,14 @@ function SeasonTab({ teams, results, predictions, onPick, fixtures, label }) {
             {thDate(d.date)}{d.date===today ? " · วันนี้" : ""}
           </p>
           {d.games.map(g=>{
-            const done = played.has(`${g.date}|${g.home}`);
+            /* ผลเก็บด้วยวันสนาม ตารางเก็บด้วยวันไทย นัดหลังเที่ยงคืนจึงต้องเทียบด้วยวันสนาม */
+            const vd = g.time ? matchKeyDate(g, VENUES) : g.date;
+            const rd = played.has(`${g.date}|${g.home}`) ? g.date : vd;
+            const done = played.has(`${rd}|${g.home}`);
             const pred = predicted.has(`${g.date}|${g.home}`);
-            const res = done ? (results||[]).find(r=>r.date===g.date && r.home===g.home) : null;
+            const res = done ? (results||[]).find(r=>r.date===rd && r.home===g.home) : null;
+            const lb = fixtures ? null : leagueBase(book, g.home, g.away, vd, travelEffectOf(g.home, g.away, vd));
+            const ry = res ? Math.sign(+res.hg - +res.ag) : null;
             return (
               <button key={g.id}
                 onClick={()=>onPick({ home:slugOf(g.home), away:slugOf(g.away), date:g.date, time:g.time })}
@@ -8583,6 +8746,12 @@ function SeasonTab({ teams, results, predictions, onPick, fixtures, label }) {
                   <p className="text-[13px] truncate" style={{ color:"var(--text-strong)" }}>{g.home}</p>
                   <p className="text-[13px] truncate" style={{ color:"var(--text)" }}>{g.away}</p>
                 </div>
+                {lb && lb.ready && (
+                  <span className="text-[12px] shrink-0 text-right leading-tight" style={{ color:"var(--text-2)" }}>
+                    ทาย {teamCode(lb.pick > 0 ? g.home : g.away)}{ry ? (ry === lb.pick ? " ✓" : " ✗") : ""}
+                    <span className="block" style={{ color: !res && lb.warn ? "var(--warn)" : "var(--muted)" }}>{!res && lb.warn ? "ทิศขัด" : lb.level}</span>
+                  </span>
+                )}
                 {res && <span className="text-[13px] shrink-0" style={{ color:"var(--text-2)" }}>{res.hg}–{res.ag}</span>}
                 {pred && <span className="text-[12px] px-1 rounded shrink-0" style={{ background:"var(--good-bg)", color:"var(--good)" }}>ทำนายแล้ว</span>}
                 <span className="text-[15px] shrink-0" style={{ color:"var(--line-2)" }}>›</span>
@@ -8595,6 +8764,7 @@ function SeasonTab({ teams, results, predictions, onPick, fixtures, label }) {
       <p className="text-[12px] leading-relaxed pb-2" style={{ color:"var(--muted)" }}>
         แตะคู่ไหนก็ได้เพื่อเปิดในหน้าเปรียบเทียบ พร้อมวันและเวลาที่ตั้งไว้ให้แล้ว
         · เวลาทั้งหมดเป็นเวลาไทย แอปจะแปลงเป็นเวลาสนามเอง
+        {!fixtures && " · “ทาย” มาจากเจ้าบ้าน+ฟอร์ม+อันดับ ณ วันนี้ นัดที่ยังอีกไกลจะเปลี่ยนตามผลที่เข้ามา"}
       </p>
     </div>
   );

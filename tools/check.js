@@ -13,7 +13,7 @@ const HOME = arg('home', 'Manchester United'), AWAY = arg('away', 'Aston Villa')
 const DATE = arg('date', ''), TIME = arg('time', '');
 const EXPECT = (arg('expect', '') || '').split(';').map(s => s.trim()).filter(Boolean);
 const FILE = 'file://' + path.resolve(__dirname, '..', 'duang-bon.html');
-const HEADINGS = ['สรุปนัดนี้', 'คะแนนแต่ละศาสตร์', 'ใบเหลือง-แดง และเตะมุม', 'ปัจจัยรายด้าน', 'ตัวจริง 11 คน',
+const HEADINGS = ['สรุปนัดนี้', 'เจ้าบ้าน + ฟอร์ม + อันดับ', 'คะแนนแต่ละศาสตร์', 'ใบเหลือง-แดง และเตะมุม', 'ปัจจัยรายด้าน', 'ตัวจริง 11 คน',
   'Elo และบันทึกคำทำนาย', 'ผู้จัดการทีม', 'วันและฤกษ์', 'อัตราต่อรองเต็ม', 'รายละเอียดแต่ละศาสตร์'];
 
 async function selectsWith(p, pred) {
