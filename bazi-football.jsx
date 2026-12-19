@@ -513,8 +513,8 @@ const readJson = async (key, fallback) => {
 };
 
 const RENAME = { "แมนยู":"Manchester United", "แมนฯซิตี้":"Manchester City" };
-const PRESET_VERSION = 26;   // เพิ่มเลขนี้ทุกครั้งที่เพิ่มทีมสำเร็จรูป
-                             // 23 = Pochettino คุมแมนยู · 24 = Thomas Frank คุมพาเลซ + แก้วันเกิด ผจก. 3 คน
+const PRESET_VERSION = 27;   // เพิ่มเลขนี้ทุกครั้งที่เพิ่มทีมสำเร็จรูป
+                             // 23 = Pochettino คุมแมนยู · 24 = Thomas Frank คุมพาเลซ + แก้วันเกิด ผจก. 3 คน · 27 = แก้สีชุดเยือน Fulham
 const IDX = "bazi:index";
 const teamKey = (slug) => "bazi:team:" + slug;
 const OLD = "manutd-bazi-v1";
@@ -543,7 +543,7 @@ const KIT_DB = {
   "Hull City": { home:["ลายทางส้ม-ดำ","fire","#F5A12D"], away:["ขาวขลิบดำ","metal","#F0EEEA"], third:["เทาเข้ม/ดำล้วน","metal","#3A3A3A"] },
   "Sunderland": { home:["ลายทางแดง-ขาว","fire","#E12E36"], away:["ขาว-เทา ลายกราฟิก","metal","#EDEBE6"], third:["ฟ้า/น้ำเงินเข้ม","water","#1E3A6E"] },
   "Newcastle United": { home:["ลายทางดำ-ขาว","metal","#EDEAE4"], away:["น้ำเงิน/เทาเทเลอร์","water","#2C4A6E"], third:["ม่วง/ลาเวนเดอร์","fire","#8E7CC3"] },
-  "Fulham": { home:["ขาว-กางเกงดำ","metal","#FAFAFA"], away:["ดำ/น้ำเงินเหลือบน้ำมัน","water","#14161A"], third:["แดงเข้ม/มารูน","fire","#7A1F2B"] },
+  "Fulham": { home:["ขาว-กางเกงดำ","metal","#FAFAFA"], away:["แดง-ดำตารางหมากรุก กางเกงแดง","fire","#B5121B"], third:["แดงเข้ม/มารูน","fire","#7A1F2B"] },
   "Como": { home:["น้ำเงิน ริ้วโทนเดียว ขลิบขาว","water","#1B4C9B"], away:["ขาว ปกและไหล่น้ำเงินเข้ม","metal","#F2F2F0"], third:["ดำ-เทาถ่าน ลายคลื่น (ยังไม่ยืนยัน)","water","#1E1E20"] },
   "AS Roma": { home:["แดงเลือดหมู ขลิบเหลือง","fire","#8E1F2F"], away:["ครีม แถบอกแดง-เหลือง กางเกงแดง","earth","#EDE4D3"], third:["เทาเข้ม ลายดอกไม้ ขลิบแดง-เหลือง","metal","#4A4A4D"] },
   "Sporting CP": { home:["เขียว-ขาว ลายขวาง กางเกงดำ","wood","#1B7A3D"], away:["ทอง ขลิบดำ","earth","#C9A227"], third:["ทอง ขลิบดำ (ชุด 3 ยังไม่เปิดตัว ใช้ชุดเยือนแทน)","earth","#C9A227"] },
@@ -552,6 +552,22 @@ const KIT_DB = {
   "Villarreal": { home:["เหลือง ขลิบน้ำเงิน","earth","#FFE500"], away:["เทาเงิน ไหล่น้ำเงิน","metal","#C8CBD0"], third:["เขียวมิ้นต์ ขลิบเหลืองนีออน","wood","#2FBFA6"] },
   "Atlético Madrid": { home:["แดง-ขาว ลายทางตั้ง กางเกงกรมท่า","fire","#CB3524"], away:["ดำ-ขลิบเขียวนีออน","water","#16181A"], third:["เทาอ่อน-ริ้วแดงกรมท่า","metal","#D6D2CB"] },
   "Leeds United": { home:["ขาวล้วนขลิบเหลือง","metal","#FAFAF5"], away:["เหลืองสว่าง","earth","#F0E13A"], third:["น้ำเงินกรมท่า","water","#1D2951"] },
+};
+/* ค่าเดิมที่เคยแจกไปแล้วแก้ทีหลัง — ตอนอัพเกรดเวอร์ชันจะเปลี่ยนเฉพาะช่องที่ยังเป็นค่าเดิมนี้
+   ถ้าอ้นแก้สีเองในหน้าจัดการทีมแล้วจะไม่แตะ
+   27 = ชุดเยือน Fulham 2026/27 จริงคือแดง-ดำตารางหมากรุก กางเกงแดง (สโมสร + footyheadlines + footballfashion) */
+const KIT_FIXES = {
+  "Fulham": { away:["ดำ/น้ำเงินเหลือบน้ำมัน","water","#14161A"] },
+};
+const fixKits = (t) => {
+  const fx = KIT_FIXES[t.name], now = kitsFor(t.name);
+  if (!fx || !t.kits || !now) return t;
+  let kits = t.kits, hit = false;
+  for (const slot of Object.keys(fx)) {
+    const k = kits[slot], [label, el, hex] = fx[slot];
+    if (k && k.label === label && k.el === el && k.hex === hex) { kits = { ...kits, [slot]: now[slot] }; hit = true; }
+  }
+  return hit ? { ...t, kits } : t;
 };
 const SLOTS = [["home","เหย้า"],["away","เยือน"],["third","ชุดที่ 3"]];
 const POS_ORDER = ["GK","DF","MF","FW"];
@@ -1553,6 +1569,7 @@ export default function App() {
         // ชุดข้อมูลรุ่นใหม่ — เติมวันเกิดที่ยังว่าง และเพิ่มผู้เล่นใหม่ โดยไม่ทับของที่แก้เอง
         let filled = 0;
         if (idx.v !== PRESET_VERSION) {
+          list = list.map(fixKits);
           for (const t of list) {
             const preset = presetPlayers(t.name);
             if (!preset.length) continue;
