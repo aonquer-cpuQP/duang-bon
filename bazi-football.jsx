@@ -7097,6 +7097,8 @@ const SEED_XI = {
 };
 
 const SEED_LINEUPS = {
+  "Newcastle United": { confirmed:true, forDate:"2026-12-19", kit:"away", start:["Lukas Hornicek", "Lewis Miley", "Malick Thiaw", "Dan Burn", "Lewis Hall", "Nico González", "Jacob Ramsey", "Jacob Murphy", "Joelinton", "Harvey Barnes", "Matias Fernandez-Pardo"] },
+  "Brentford": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["Caoimhin Kelleher", "Michael Kayode", "Sepp van den Berg", "Kristoffer Ajer", "Keane Lewis-Potter", "Vitaly Janelt", "Mamadou Sangare", "Dango Ouattara", "Mikkel Damsgaard", "Jaidon Anthony", "Igor Thiago"] },
   "Everton": { confirmed:true, forDate:"2026-12-13", kit:"away", start:["Jordan Pickford", "Merlin Rohl", "James Tarkowski", "Jarrad Branthwaite", "Vitaliy Mykolenko", "Hayden Hackney", "James Garner", "Tyler Dibling", "Kiernan Dewsbury-Hall", "Jack Grealish", "Thierno Barry"] },
   "Chelsea": { confirmed:true, forDate:"2026-12-12", kit:"away", start:["Emiliano Martínez", "Marco Palestra", "Joshua Acheampong", "Levi Colwill", "Pep Chavarría", "Moisés Caicedo", "Roméo Lavia", "Cole Palmer", "Morgan Rogers", "Pedro Neto", "Emanuel Emegha"] },
   "Tottenham Hotspur": { confirmed:true, forDate:"2026-12-14", kit:"home", start:["Antonin Kinsky", "Pedro Porro", "Tosin Adarabioyo", "Micky van de Ven", "Andy Robertson", "Archie Gray", "Rodrigo Bentancur", "Mohammed Kudus", "James Maddison", "Luca Williams-Barnett", "Dominic Solanke"] },
@@ -7113,8 +7115,6 @@ const SEED_LINEUPS = {
   "Manchester City": { confirmed:true, forDate:"2026-12-12", kit:"home", start:["Gianluigi Donnarumma", "Abdukodir Khusanov", "Rúben Dias", "Marc Guéhi", "Joško Gvardiol", "Elliot Anderson", "Ayyoub Bouaddi", "Antoine Semenyo", "Enzo Fernández", "Jérémy Doku", "Erling Haaland"] },
   "Fulham": { confirmed:true, forDate:"2026-12-12", kit:"home", start:["Bernd Leno", "Kenny Tete", "David Affengruber", "Jorge Cuenca", "Antonee Robinson", "Shea Charles", "Sander Berge", "Cesar Palacios", "Alex Iwobi", "Kevin", "Rodrigo Muniz"] },
   "Liverpool": { confirmed:true, forDate:"2026-12-12", kit:"home", start:["Alisson", "Joe Gomez", "Ronald Araújo", "Jeremy Jacquet", "Milos Kerkez", "Dominik Szoboszlai", "Treymaurice Nyoni", "Victor Munoz", "Florian Wirtz", "Cody Gakpo", "Alexander Isak"] },
-  "Brentford": { confirmed:true, forDate:"2026-12-12", kit:"away", start:["Caoimhin Kelleher", "Michael Kayode", "Sepp van den Berg", "Vitaly Janelt", "Keane Lewis-Potter", "Yehor Yarmoliuk", "Mamadou Sangare", "Mikkel Damsgaard", "Dango Ouattara", "Igor Thiago", "Jaidon Anthony"] },
-  "Newcastle United": { confirmed:true, forDate:"2026-12-12", kit:"third", start:["Lukas Hornicek", "Lewis Miley", "Malick Thiaw", "Dan Burn", "Lewis Hall", "Nico González", "Jacob Ramsey", "Jacob Murphy", "Joelinton", "Harvey Barnes", "Matias Fernandez-Pardo"] },
   "Ipswich Town": { confirmed:true, forDate:"2026-12-12", kit:"home", start:["Christian Walton", "Abdoul Ouattara", "Issa Diop", "Dara O'Shea", "Jacob Greaves", "Leif Davis", "Saša Lukić", "Florentino Luis", "Abdul Fatawu", "Julio Enciso", "Emersonn"] },
   "Leeds United": { confirmed:true, forDate:"2026-12-12", kit:"home", start:["James Trafford", "Nico Elvedi", "Tarik Muharemović", "James Justin", "Jayden Bogle", "Ethan Ampadu", "Ao Tanaka", "Gabriel Gudmundsson", "Harry Wilson", "Sean Longstaff", "Dominic Calvert-Lewin"] },
   "Sporting CP": { confirmed:true, forDate:"2026-11-25", kit:"home", start:["Kaique Pereira", "Iván Fresneda", "Eduardo Quaresma", "Gonçalo Inácio", "Maximiliano Araújo", "Issa Doumbia", "Sergi Altimira", "Silas Andersen", "Geny Catamo", "Luis Suárez", "Luis Guilherme"] },
@@ -7124,7 +7124,7 @@ const SEED_LINEUPS = {
     "Koke","Johnny Cardoso","Giuliano Simeone","Pablo Barrios","Ademola Lookman","Jonathan David"],
 };
 
-const LINEUP_SEED_VERSION = 30;
+const LINEUP_SEED_VERSION = 31;
 
 
 
@@ -7222,6 +7222,16 @@ function poissonForecast(model, home, away) {
    วัดกับผล 89 นัดแล้ว ตลาดทายตัวเต็งถูก 67.2% ส่วนโมเดลเราได้ 60.3%
    จึงใช้ตลาดเป็นฐาน แล้วให้ดวงเป็นตัวเอียงเล็ก ๆ แทนที่จะเชื่อโมเดลตัวเองล้วน */
 const SEED_ODDS = [
+  ["2026-12-21","Chelsea","Aston Villa",1.97,3.78,3.4,1.53,2.38,-0.5,1.93,1.8],
+  ["2026-12-20","Arsenal","Manchester United",1.36,5.28,7.09,1.42,2.72,-1.5,1.94,1.8],
+  ["2026-12-20","Sunderland","Crystal Palace",2.29,3.29,3.09,1.93,1.81,-0.25,1.93,1.81],
+  ["2026-12-20","Nottingham Forest","Everton",2.14,3.3,3.41,2,1.76,-0.25,1.81,1.94],
+  ["2026-12-20","Brighton","Ipswich Town",1.3,5.53,8.72,1.51,2.46,-1.5,1.82,1.9],
+  ["2026-12-19","Liverpool","Tottenham Hotspur",1.84,3.79,3.9,1.61,2.24,-0.5,1.8,1.94],
+  ["2026-12-19","Manchester City","Hull City",1.24,6.47,9.55,1.39,2.88,-1.75,1.85,1.89],
+  ["2026-12-19","Leeds United","Fulham",1.8,3.58,4.38,1.95,1.79,-0.5,1.76,1.99],
+  ["2026-12-19","Bournemouth","Coventry City",1.38,4.99,7.33,1.52,2.44,-1.25,1.76,1.98],
+  ["2026-12-19","Brentford","Newcastle United",1.95,3.76,3.56,1.58,2.29,-0.5,1.89,1.84],
   ["2026-12-14","Hull City","Tottenham Hotspur",4.47,3.6,1.79,1.94,1.79,0.75,1.76,1.99],
   ["2026-12-13","Crystal Palace","Manchester United",3.03,3.67,2.18,1.57,2.32,0.25,1.88,1.87],
   ["2026-12-13","Coventry City","Aston Villa",3.73,3.58,1.95,1.63,2.19,0.5,1.84,1.88],
