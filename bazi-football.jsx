@@ -7114,6 +7114,8 @@ const SEED_XI = {
 };
 
 const SEED_LINEUPS = {
+  "Tottenham Hotspur": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["Antonin Kinsky", "Pedro Porro", "Jan Paul van Hecke", "Micky van de Ven", "Andy Robertson", "Sandro Tonali", "Mateus Fernandes", "Mohammed Kudus", "James Maddison", "Mathys Tel", "Dominic Solanke"] },
+  "Liverpool": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["Alisson", "Dominik Szoboszlai", "Ronald Araújo", "Jeremy Jacquet", "Milos Kerkez", "Treymaurice Nyoni", "Alexis Mac Allister", "Bradley Barcola", "Florian Wirtz", "Cody Gakpo", "Alexander Isak"] },
   "Bournemouth": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["Đorđe Petrović", "Adam Smith", "James Hill", "António Silva", "Adrien Truffert", "Alex Scott", "Tyler Adams", "Marcus Tavernier", "Justin Kluivert", "Amine Adli", "Evanilson"] },
   "Leeds United": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["James Trafford", "James Justin", "Nico Elvedi", "Tarik Muharemović", "Jayden Bogle", "Gabriel Gudmundsson", "Ethan Ampadu", "Ao Tanaka", "Sean Longstaff", "Harry Wilson", "Dominic Calvert-Lewin"] },
   "Manchester City": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["Gianluigi Donnarumma", "Abdukodir Khusanov", "Rúben Dias", "Marc Guéhi", "Joško Gvardiol", "Elliot Anderson", "Enzo Fernández", "Iliman Ndiaye", "Rayan Cherki", "Jérémy Doku", "Erling Haaland"] },
@@ -7124,7 +7126,6 @@ const SEED_LINEUPS = {
   "Brentford": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["Caoimhin Kelleher", "Michael Kayode", "Sepp van den Berg", "Kristoffer Ajer", "Keane Lewis-Potter", "Vitaly Janelt", "Mamadou Sangare", "Dango Ouattara", "Mikkel Damsgaard", "Jaidon Anthony", "Igor Thiago"] },
   "Everton": { confirmed:true, forDate:"2026-12-13", kit:"away", start:["Jordan Pickford", "Merlin Rohl", "James Tarkowski", "Jarrad Branthwaite", "Vitaliy Mykolenko", "Hayden Hackney", "James Garner", "Tyler Dibling", "Kiernan Dewsbury-Hall", "Jack Grealish", "Thierno Barry"] },
   "Chelsea": { confirmed:true, forDate:"2026-12-12", kit:"away", start:["Emiliano Martínez", "Marco Palestra", "Joshua Acheampong", "Levi Colwill", "Pep Chavarría", "Moisés Caicedo", "Roméo Lavia", "Cole Palmer", "Morgan Rogers", "Pedro Neto", "Emanuel Emegha"] },
-  "Tottenham Hotspur": { confirmed:true, forDate:"2026-12-14", kit:"home", start:["Antonin Kinsky", "Pedro Porro", "Tosin Adarabioyo", "Micky van de Ven", "Andy Robertson", "Archie Gray", "Rodrigo Bentancur", "Mohammed Kudus", "James Maddison", "Luca Williams-Barnett", "Dominic Solanke"] },
   "Manchester United": { confirmed:true, forDate:"2026-12-13", kit:"away", start:["Senne Lammens", "Diogo Dalot", "Harry Maguire", "Ayden Heaven", "Luke Shaw", "Youri Tielemans", "Andrey Santos", "Bryan Mbeumo", "Bruno Fernandes", "Mason Mount", "Joshua Zirkzee"] },
   "Crystal Palace": { confirmed:true, forDate:"2026-12-13", kit:"home", start:["Dean Henderson", "Chris Richards", "Axel Disasi", "Jaydee Canvot", "Óscar Mingueza", "Daichi Kamada", "Adam Wharton", "Ben Chilwell", "Darío Osorio", "Yéremy Pino", "Jean-Philippe Mateta"] },
   "Aston Villa": { confirmed:true, forDate:"2026-12-13", kit:"away", start:["Zion Suzuki", "Taylor Harwood-Bellis", "Victor Lindelöf", "Tyrone Mings", "Ian Maatsen", "Boubacar Kamara", "Leon Goretzka", "Ibrahim Mbaye", "John McGinn", "Johan Manzambi", "Nicolas Jackson"] },
@@ -7132,7 +7133,6 @@ const SEED_LINEUPS = {
   "Sunderland": { confirmed:true, forDate:"2026-12-13", kit:"home", start:["Robin Roefs", "Nordi Mukiele", "Kevin Danso", "Luke O'Nien", "Reinildo Mandava", "Jules Ahoka", "Chris Rigg", "Trai Hume", "Nilson Angulo", "Chemsdine Talbi", "Wilson Isidor"] },
   "Brighton": { confirmed:true, forDate:"2026-12-13", kit:"home", start:["Bart Verbruggen", "Ferdi Kadıoğlu", "Luka Vuskovic", "Pascal Struijk", "Olivier Boscagli", "Pascal Groß", "Mats Wieffer", "Diego Gómez", "Jack Hinshelwood", "Maxime De Cuyper", "Charalampos Kostoulas"] },
   "Arsenal": { confirmed:true, forDate:"2026-12-13", kit:"home", start:["David Raya", "Ben White", "William Saliba", "Gabriel Magalhães", "Riccardo Calafiori", "Declan Rice", "Bruno Guimarães", "Noni Madueke", "Martin Ødegaard", "Christos Tzolis", "Kai Havertz"] },
-  "Liverpool": { confirmed:true, forDate:"2026-12-12", kit:"home", start:["Alisson", "Joe Gomez", "Ronald Araújo", "Jeremy Jacquet", "Milos Kerkez", "Dominik Szoboszlai", "Treymaurice Nyoni", "Victor Munoz", "Florian Wirtz", "Cody Gakpo", "Alexander Isak"] },
   "Ipswich Town": { confirmed:true, forDate:"2026-12-12", kit:"home", start:["Christian Walton", "Abdoul Ouattara", "Issa Diop", "Dara O'Shea", "Jacob Greaves", "Leif Davis", "Saša Lukić", "Florentino Luis", "Abdul Fatawu", "Julio Enciso", "Emersonn"] },
   "Sporting CP": { confirmed:true, forDate:"2026-11-25", kit:"home", start:["Kaique Pereira", "Iván Fresneda", "Eduardo Quaresma", "Gonçalo Inácio", "Maximiliano Araújo", "Issa Doumbia", "Sergi Altimira", "Silas Andersen", "Geny Catamo", "Luis Suárez", "Luis Guilherme"] },
   "AS Roma": { confirmed:true, forDate:"2026-11-03", kit:"away", start:["Devis Vásquez", "Gianluca Mancini", "Leonardo Balerdi", "Mario Hermoso", "Devyne Rensch", "Bryan Cristante", "Marten de Roon", "Wesley", "Rodrigo Mora", "Matías Soulé", "Donyell Malen"] },
@@ -7141,7 +7141,7 @@ const SEED_LINEUPS = {
     "Koke","Johnny Cardoso","Giuliano Simeone","Pablo Barrios","Ademola Lookman","Jonathan David"],
 };
 
-const LINEUP_SEED_VERSION = 32;
+const LINEUP_SEED_VERSION = 33;
 
 
 
