@@ -6640,16 +6640,16 @@ const FIXTURES = [
   ["2027-01-07","03:15","Leeds United","Manchester City"],
   ["2027-01-08","03:00","Manchester United","Newcastle United"],
 
-  ["2027-01-16","22:00","Bournemouth","Ipswich Town"],
-  ["2027-01-16","22:00","Aston Villa","Manchester United"],
+  ["2027-01-17","21:00","Bournemouth","Ipswich Town"],
+  ["2027-01-17","00:30","Aston Villa","Manchester United"],
   ["2027-01-16","22:00","Brentford","Brighton"],
   ["2027-01-16","22:00","Chelsea","Sunderland"],
-  ["2027-01-16","22:00","Coventry City","Everton"],
+  ["2027-01-16","19:30","Coventry City","Everton"],
   ["2027-01-16","22:00","Hull City","Arsenal"],
   ["2027-01-16","22:00","Liverpool","Crystal Palace"],
   ["2027-01-16","22:00","Manchester City","Nottingham Forest"],
   ["2027-01-16","22:00","Newcastle United","Fulham"],
-  ["2027-01-16","22:00","Tottenham Hotspur","Leeds United"],
+  ["2027-01-17","23:30","Tottenham Hotspur","Leeds United"],
 
   ["2027-01-23","22:00","Arsenal","Newcastle United"],
   ["2027-01-23","22:00","Brighton","Manchester City"],
@@ -6842,6 +6842,11 @@ const FIXTURES = [
 /* ═══════════ ผลการแข่งฤดูกาล 2026/27 ที่ผ่านมา ═══════════ */
 
 const SEED_RESULTS = [
+  ["2026-12-19","Brentford",1,4,"Newcastle United"],
+  ["2026-12-19","Manchester City",2,1,"Hull City"],
+  ["2026-12-19","Leeds United",3,0,"Fulham"],
+  ["2026-12-19","Bournemouth",1,1,"Coventry City"],
+  ["2026-12-19","Liverpool",2,1,"Tottenham Hotspur"],
   ["2026-12-06","Newcastle United",0,1,"Sunderland"],
   ["2026-12-06","Everton",2,2,"Fulham"],
   ["2026-12-06","Tottenham Hotspur",1,1,"Arsenal"],
@@ -7007,12 +7012,22 @@ const SEED_RESULTS = [
   ["2026-10-17","Manchester City",3,2,"Ipswich Town"],
   ["2026-10-17","Newcastle United",0,1,"Aston Villa"],
 ].map(([date,home,hg,ag,away]) => ({ id:`s_${date}_${home}`.replace(/\s+/g,""), date, home, away, hg, ag }));
-const SEED_VERSION = 23;
+const SEED_VERSION = 24;
 
 /* ═══════════ ตัวจริงที่ประกาศแล้ว ═══════════ */
 /* ตัวจริง 11 คนที่ประกาศจริงของแต่ละนัด — key = "วันที่|ชื่อทีม"
    ชั้นที่แม่นที่สุดของประวัติตัวจริง เก็บทุกครั้งที่อัพเดทตัวจริงก่อนเตะ */
 const SEED_XI = {
+  "2026-12-19|Tottenham Hotspur": { kit:"home", start:["Antonin Kinsky", "Pedro Porro", "Jan Paul van Hecke", "Micky van de Ven", "Andy Robertson", "Sandro Tonali", "Mateus Fernandes", "Mohammed Kudus", "James Maddison", "Mathys Tel", "Dominic Solanke"] },
+  "2026-12-19|Liverpool": { kit:"home", start:["Alisson", "Dominik Szoboszlai", "Ronald Araújo", "Jeremy Jacquet", "Milos Kerkez", "Treymaurice Nyoni", "Alexis Mac Allister", "Bradley Barcola", "Florian Wirtz", "Cody Gakpo", "Alexander Isak"] },
+  "2026-12-19|Hull City": { kit:"home", start:["Konstantinos Tzolakis", "Brooke Norton-Cuffy", "Semi Ajayi", "John Egan", "Nobel Mendy", "Lewie Coyle", "Lucas Gourna-Douath", "Regan Slater", "Matt Crooks", "Mohamed Belloumi", "Sorba Thomas"] },
+  "2026-12-19|Manchester City": { kit:"home", start:["Gianluigi Donnarumma", "Abdukodir Khusanov", "Rúben Dias", "Marc Guéhi", "Joško Gvardiol", "Elliot Anderson", "Enzo Fernández", "Iliman Ndiaye", "Rayan Cherki", "Jérémy Doku", "Erling Haaland"] },
+  "2026-12-19|Fulham": { kit:"away", start:["Bernd Leno", "Kenny Tete", "David Affengruber", "Calvin Bassey", "Antonee Robinson", "Sander Berge", "Shea Charles", "Timothy Castagne", "Tom Cairney", "Alex Iwobi", "Rodrigo Muniz"] },
+  "2026-12-19|Leeds United": { kit:"home", start:["James Trafford", "James Justin", "Nico Elvedi", "Tarik Muharemović", "Jayden Bogle", "Gabriel Gudmundsson", "Ethan Ampadu", "Ao Tanaka", "Sean Longstaff", "Harry Wilson", "Dominic Calvert-Lewin"] },
+  "2026-12-19|Coventry City": { kit:"home", start:["Carl Rushworth", "Ethan Pinnock", "Aurele Amenda", "Bobby Thomas", "Caleb Yirenkyi", "Stephen Mfuni", "Victor Torp", "Milan van Ewijk", "Gustavo Hamer", "Brandon Thomas-Asante", "Jack Rudoni"] },
+  "2026-12-19|Bournemouth": { kit:"home", start:["Đorđe Petrović", "Adam Smith", "James Hill", "António Silva", "Adrien Truffert", "Alex Scott", "Tyler Adams", "Marcus Tavernier", "Justin Kluivert", "Amine Adli", "Evanilson"] },
+  "2026-12-19|Newcastle United": { kit:"away", start:["Lukas Hornicek", "Lewis Miley", "Malick Thiaw", "Dan Burn", "Lewis Hall", "Nico González", "Jacob Ramsey", "Jacob Murphy", "Joelinton", "Harvey Barnes", "Matias Fernandez-Pardo"] },
+  "2026-12-19|Brentford": { kit:"home", start:["Caoimhin Kelleher", "Michael Kayode", "Sepp van den Berg", "Kristoffer Ajer", "Keane Lewis-Potter", "Vitaly Janelt", "Mamadou Sangare", "Dango Ouattara", "Mikkel Damsgaard", "Jaidon Anthony", "Igor Thiago"] },
   "2026-12-14|Tottenham Hotspur": { kit:"home", start:["Antonin Kinsky", "Pedro Porro", "Tosin Adarabioyo", "Micky van de Ven", "Andy Robertson", "Archie Gray", "Rodrigo Bentancur", "Mohammed Kudus", "James Maddison", "Luca Williams-Barnett", "Dominic Solanke"] },
   "2026-12-14|Hull City": { kit:"home", start:["Konstantinos Tzolakis", "Lewie Coyle", "Semi Ajayi", "John Egan", "Nobel Mendy", "Ryan Giles", "Matt Crooks", "Lucas Gourna-Douath", "Regan Slater", "Oli McBurnie", "Sorba Thomas"] },
   "2026-12-13|Manchester United": { kit:"away", start:["Senne Lammens", "Diogo Dalot", "Harry Maguire", "Ayden Heaven", "Luke Shaw", "Youri Tielemans", "Andrey Santos", "Bryan Mbeumo", "Bruno Fernandes", "Mason Mount", "Joshua Zirkzee"] },
