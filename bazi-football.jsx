@@ -6642,7 +6642,7 @@ const FIXTURES = [
 
   ["2027-01-17","21:00","Bournemouth","Ipswich Town"],
   ["2027-01-17","00:30","Aston Villa","Manchester United"],
-  ["2027-01-16","22:00","Brentford","Brighton"],
+  ["2027-01-19","03:00","Brentford","Brighton"],
   ["2027-01-16","22:00","Chelsea","Sunderland"],
   ["2027-01-16","19:30","Coventry City","Everton"],
   ["2027-01-16","22:00","Hull City","Arsenal"],
@@ -6842,6 +6842,10 @@ const FIXTURES = [
 /* ═══════════ ผลการแข่งฤดูกาล 2026/27 ที่ผ่านมา ═══════════ */
 
 const SEED_RESULTS = [
+  ["2026-12-20","Sunderland",2,2,"Crystal Palace"],
+  ["2026-12-20","Nottingham Forest",2,1,"Everton"],
+  ["2026-12-20","Brighton",4,0,"Ipswich Town"],
+  ["2026-12-20","Arsenal",3,2,"Manchester United"],
   ["2026-12-19","Brentford",1,4,"Newcastle United"],
   ["2026-12-19","Manchester City",2,1,"Hull City"],
   ["2026-12-19","Leeds United",3,0,"Fulham"],
@@ -7012,12 +7016,20 @@ const SEED_RESULTS = [
   ["2026-10-17","Manchester City",3,2,"Ipswich Town"],
   ["2026-10-17","Newcastle United",0,1,"Aston Villa"],
 ].map(([date,home,hg,ag,away]) => ({ id:`s_${date}_${home}`.replace(/\s+/g,""), date, home, away, hg, ag }));
-const SEED_VERSION = 24;
+const SEED_VERSION = 25;
 
 /* ═══════════ ตัวจริงที่ประกาศแล้ว ═══════════ */
 /* ตัวจริง 11 คนที่ประกาศจริงของแต่ละนัด — key = "วันที่|ชื่อทีม"
    ชั้นที่แม่นที่สุดของประวัติตัวจริง เก็บทุกครั้งที่อัพเดทตัวจริงก่อนเตะ */
 const SEED_XI = {
+  "2026-12-20|Manchester United": { kit:"away", start:["Senne Lammens", "Noussair Mazraoui", "Harry Maguire", "Luke Shaw", "Diogo Dalot", "Andrey Santos", "Kobbie Mainoo", "Mason Mount", "Bruno Fernandes", "Marcus Rashford", "Bryan Mbeumo"] },
+  "2026-12-20|Arsenal": { kit:"home", start:["David Raya", "Ben White", "Ezri Konsa", "Gabriel Magalhães", "Piero Hincapié", "Bruno Guimarães", "Declan Rice", "Martin Ødegaard", "Noni Madueke", "Christos Tzolis", "Kai Havertz"] },
+  "2026-12-20|Crystal Palace": { kit:"away", start:["Dean Henderson", "Jefferson Lerma", "Axel Disasi", "Chris Richards", "Ben Chilwell", "Daichi Kamada", "Óscar Mingueza", "Adam Wharton", "Darío Osorio", "Yéremy Pino", "Jean-Philippe Mateta"] },
+  "2026-12-20|Sunderland": { kit:"home", start:["Robin Roefs", "Kevin Danso", "Luke O'Nien", "Nordi Mukiele", "Habib Diarra", "Jules Ahoka", "Thomas Meunier", "Reinildo Mandava", "Trai Hume", "Nilson Angulo", "Timur Tutierov"] },
+  "2026-12-20|Everton": { kit:"away", start:["Jordan Pickford", "Merlin Rohl", "James Tarkowski", "Jarrad Branthwaite", "Vitaliy Mykolenko", "Hayden Hackney", "James Garner", "Tyler Dibling", "Kiernan Dewsbury-Hall", "Tyrique George", "Thierno Barry"] },
+  "2026-12-20|Nottingham Forest": { kit:"home", start:["Matz Sels", "Jair Cunha", "Ousmane Diomande", "Nikola Milenković", "Daniel Muñoz", "Ibrahim Sangaré", "Xaver Schlager", "Luca Netz", "Dan Ndoye", "Morgan Gibbs-White", "Liam Delap"] },
+  "2026-12-20|Ipswich Town": { kit:"away", start:["Christian Walton", "Dara O'Shea", "Issa Diop", "Jacob Greaves", "Abdoul Ouattara", "Azor Matusiwa", "Florentino Luis", "Leif Davis", "Daizen Maeda", "Julio Enciso", "Zian Flemming"] },
+  "2026-12-20|Brighton": { kit:"home", start:["Bart Verbruggen", "Ferdi Kadıoğlu", "Luka Vuskovic", "Pascal Struijk", "Olivier Boscagli", "Pascal Groß", "Chema Andrés", "Diego Gómez", "Jack Hinshelwood", "Maxime De Cuyper", "Charalampos Kostoulas"] },
   "2026-12-19|Tottenham Hotspur": { kit:"home", start:["Antonin Kinsky", "Pedro Porro", "Jan Paul van Hecke", "Micky van de Ven", "Andy Robertson", "Sandro Tonali", "Mateus Fernandes", "Mohammed Kudus", "James Maddison", "Mathys Tel", "Dominic Solanke"] },
   "2026-12-19|Liverpool": { kit:"home", start:["Alisson", "Dominik Szoboszlai", "Ronald Araújo", "Jeremy Jacquet", "Milos Kerkez", "Treymaurice Nyoni", "Alexis Mac Allister", "Bradley Barcola", "Florian Wirtz", "Cody Gakpo", "Alexander Isak"] },
   "2026-12-19|Hull City": { kit:"home", start:["Konstantinos Tzolakis", "Brooke Norton-Cuffy", "Semi Ajayi", "John Egan", "Nobel Mendy", "Lewie Coyle", "Lucas Gourna-Douath", "Regan Slater", "Matt Crooks", "Mohamed Belloumi", "Sorba Thomas"] },
