@@ -6842,6 +6842,7 @@ const FIXTURES = [
 /* ═══════════ ผลการแข่งฤดูกาล 2026/27 ที่ผ่านมา ═══════════ */
 
 const SEED_RESULTS = [
+  ["2026-12-21","Chelsea",0,2,"Aston Villa"],
   ["2026-12-20","Sunderland",2,2,"Crystal Palace"],
   ["2026-12-20","Nottingham Forest",2,1,"Everton"],
   ["2026-12-20","Brighton",4,0,"Ipswich Town"],
@@ -7016,7 +7017,7 @@ const SEED_RESULTS = [
   ["2026-10-17","Manchester City",3,2,"Ipswich Town"],
   ["2026-10-17","Newcastle United",0,1,"Aston Villa"],
 ].map(([date,home,hg,ag,away]) => ({ id:`s_${date}_${home}`.replace(/\s+/g,""), date, home, away, hg, ag }));
-const SEED_VERSION = 25;
+const SEED_VERSION = 26;
 
 /* ═══════════ ตัวจริงที่ประกาศแล้ว ═══════════ */
 /* ตัวจริง 11 คนที่ประกาศจริงของแต่ละนัด — key = "วันที่|ชื่อทีม"
@@ -7266,16 +7267,16 @@ function poissonForecast(model, home, away) {
    วัดกับผล 89 นัดแล้ว ตลาดทายตัวเต็งถูก 67.2% ส่วนโมเดลเราได้ 60.3%
    จึงใช้ตลาดเป็นฐาน แล้วให้ดวงเป็นตัวเอียงเล็ก ๆ แทนที่จะเชื่อโมเดลตัวเองล้วน */
 const SEED_ODDS = [
-  ["2026-12-21","Chelsea","Aston Villa",1.97,3.78,3.4,1.53,2.38,-0.5,1.93,1.8],
-  ["2026-12-20","Arsenal","Manchester United",1.36,5.28,7.09,1.42,2.72,-1.5,1.94,1.8],
-  ["2026-12-20","Sunderland","Crystal Palace",2.29,3.29,3.09,1.93,1.81,-0.25,1.93,1.81],
-  ["2026-12-20","Nottingham Forest","Everton",2.14,3.3,3.41,2,1.76,-0.25,1.81,1.94],
-  ["2026-12-20","Brighton","Ipswich Town",1.3,5.53,8.72,1.51,2.46,-1.5,1.82,1.9],
-  ["2026-12-19","Liverpool","Tottenham Hotspur",1.84,3.79,3.9,1.61,2.24,-0.5,1.8,1.94],
-  ["2026-12-19","Manchester City","Hull City",1.24,6.47,9.55,1.39,2.88,-1.75,1.85,1.89],
-  ["2026-12-19","Leeds United","Fulham",1.8,3.58,4.38,1.95,1.79,-0.5,1.76,1.99],
-  ["2026-12-19","Bournemouth","Coventry City",1.38,4.99,7.33,1.52,2.44,-1.25,1.76,1.98],
-  ["2026-12-19","Brentford","Newcastle United",1.95,3.76,3.56,1.58,2.29,-0.5,1.89,1.84],
+  ["2026-12-21","Chelsea","Aston Villa",2.01,3.71,3.4,1.54,2.39,-0.5,1.96,1.78],
+  ["2026-12-20","Arsenal","Manchester United",1.39,5.33,6.59,1.4,2.82,-1.5,1.99,1.77],
+  ["2026-12-20","Sunderland","Crystal Palace",2.56,3.07,2.9,2.21,1.63,0,1.76,2],
+  ["2026-12-20","Nottingham Forest","Everton",2.36,3.2,3.1,2.07,1.7,-0.25,1.98,1.78],
+  ["2026-12-20","Brighton","Ipswich Town",1.28,5.82,9.34,1.49,2.53,-1.5,1.77,1.97],
+  ["2026-12-19","Liverpool","Tottenham Hotspur",1.81,4.01,3.86,1.4,2.82,-0.5,1.77,1.97],
+  ["2026-12-19","Manchester City","Hull City",1.2,7.28,11.38,1.34,3.11,-2,1.87,1.88],
+  ["2026-12-19","Leeds United","Fulham",1.87,3.28,4.43,2.32,1.56,-0.5,1.83,1.91],
+  ["2026-12-19","Bournemouth","Coventry City",1.39,5.01,7.06,1.5,2.51,-1.25,1.8,1.95],
+  ["2026-12-19","Brentford","Newcastle United",1.98,3.69,3.52,1.57,2.31,-0.5,1.92,1.82],
   ["2026-12-14","Hull City","Tottenham Hotspur",4.47,3.6,1.79,1.94,1.79,0.75,1.76,1.99],
   ["2026-12-13","Crystal Palace","Manchester United",3.03,3.67,2.18,1.57,2.32,0.25,1.88,1.87],
   ["2026-12-13","Coventry City","Aston Villa",3.73,3.58,1.95,1.63,2.19,0.5,1.84,1.88],
@@ -7442,6 +7443,16 @@ const ODDS_SEED_VERSION = 1;
            แปลว่าที่ข้อมูลเท่านี้ ทีมไหนเตะมุมมากน้อย ยังแยกไม่ออกจากความบังเอิญ
    ใบเหลือง โมเดลรายทีมชนะเล็กน้อยที่ K=12 (log loss 2.119 เทียบ 2.140) จึงใช้ K=12 */
 const SEED_SIDE = [
+  ["2026-12-21","Chelsea","Aston Villa",8,0,2,5,0,1],
+  ["2026-12-20","Arsenal","Manchester United",4,6,2,4,0,0],
+  ["2026-12-20","Sunderland","Crystal Palace",7,2,2,2,0,0],
+  ["2026-12-20","Nottingham Forest","Everton",4,3,2,3,0,0],
+  ["2026-12-20","Brighton","Ipswich Town",12,1,1,2,0,0],
+  ["2026-12-19","Liverpool","Tottenham Hotspur",7,5,4,3,0,0],
+  ["2026-12-19","Manchester City","Hull City",5,4,1,4,0,0],
+  ["2026-12-19","Leeds United","Fulham",5,1,3,3,0,1],
+  ["2026-12-19","Bournemouth","Coventry City",14,3,1,1,0,0],
+  ["2026-12-19","Brentford","Newcastle United",3,8,0,4,1,0],
   ["2026-12-14","Hull City","Tottenham Hotspur",5,12,4,3,0,0],
   ["2026-12-13","Crystal Palace","Manchester United",0,10,2,1,0,0],
   ["2026-12-13","Coventry City","Aston Villa",4,6,2,2,0,0],
