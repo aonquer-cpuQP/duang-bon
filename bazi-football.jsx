@@ -6654,16 +6654,16 @@ const FIXTURES = [
   ["2027-01-16","22:00","Newcastle United","Fulham"],
   ["2027-01-17","23:30","Tottenham Hotspur","Leeds United"],
 
-  ["2027-01-23","22:00","Arsenal","Newcastle United"],
-  ["2027-01-23","22:00","Brighton","Manchester City"],
-  ["2027-01-23","22:00","Crystal Palace","Tottenham Hotspur"],
-  ["2027-01-23","22:00","Everton","Brentford"],
+  ["2027-01-24","00:30","Arsenal","Newcastle United"],
+  ["2027-01-24","03:00","Brighton","Manchester City"],
+  ["2027-01-24","21:00","Crystal Palace","Tottenham Hotspur"],
+  ["2027-01-24","21:00","Everton","Brentford"],
   ["2027-01-23","22:00","Fulham","Aston Villa"],
   ["2027-01-23","22:00","Ipswich Town","Hull City"],
   ["2027-01-23","22:00","Leeds United","Chelsea"],
-  ["2027-01-23","22:00","Manchester United","Liverpool"],
-  ["2027-01-23","22:00","Nottingham Forest","Bournemouth"],
-  ["2027-01-23","22:00","Sunderland","Coventry City"],
+  ["2027-01-24","23:30","Manchester United","Liverpool"],
+  ["2027-01-24","21:00","Nottingham Forest","Bournemouth"],
+  ["2027-01-24","21:00","Sunderland","Coventry City"],
 
   ["2027-01-30","22:00","Bournemouth","Fulham"],
   ["2027-01-30","22:00","Aston Villa","Ipswich Town"],
@@ -6845,6 +6845,13 @@ const FIXTURES = [
 /* ═══════════ ผลการแข่งฤดูกาล 2026/27 ที่ผ่านมา ═══════════ */
 
 const SEED_RESULTS = [
+  ["2026-12-26","Aston Villa",2,0,"Leeds United"],
+  ["2026-12-26","Tottenham Hotspur",1,0,"Bournemouth"],
+  ["2026-12-26","Ipswich Town",0,0,"Brentford"],
+  ["2026-12-26","Fulham",0,4,"Brighton"],
+  ["2026-12-26","Everton",0,2,"Sunderland"],
+  ["2026-12-26","Hull City",1,1,"Liverpool"],
+  ["2026-12-26","Newcastle United",1,2,"Manchester City"],
   ["2026-12-21","Chelsea",0,2,"Aston Villa"],
   ["2026-12-20","Sunderland",2,2,"Crystal Palace"],
   ["2026-12-20","Nottingham Forest",2,1,"Everton"],
@@ -7020,12 +7027,26 @@ const SEED_RESULTS = [
   ["2026-10-17","Manchester City",3,2,"Ipswich Town"],
   ["2026-10-17","Newcastle United",0,1,"Aston Villa"],
 ].map(([date,home,hg,ag,away]) => ({ id:`s_${date}_${home}`.replace(/\s+/g,""), date, home, away, hg, ag }));
-const SEED_VERSION = 26;
+const SEED_VERSION = 27;
 
 /* ═══════════ ตัวจริงที่ประกาศแล้ว ═══════════ */
 /* ตัวจริง 11 คนที่ประกาศจริงของแต่ละนัด — key = "วันที่|ชื่อทีม"
    ชั้นที่แม่นที่สุดของประวัติตัวจริง เก็บทุกครั้งที่อัพเดทตัวจริงก่อนเตะ */
 const SEED_XI = {
+  "2026-12-26|Manchester City": { start:["Gianluigi Donnarumma", "Abdukodir Khusanov", "Rúben Dias", "Marc Guéhi", "Joško Gvardiol", "Elliot Anderson", "Ayyoub Bouaddi", "Antoine Semenyo", "Enzo Fernández", "Jérémy Doku", "Erling Haaland"] },
+  "2026-12-26|Newcastle United": { kit:"home", start:["Lukas Hornicek", "Lewis Miley", "Malick Thiaw", "Dan Burn", "Lewis Hall", "Nico González", "Jacob Ramsey", "Jacob Murphy", "Joelinton", "Harvey Barnes", "Matias Fernandez-Pardo"] },
+  "2026-12-26|Liverpool": { start:["Alisson", "Jeremie Frimpong", "Joe Gomez", "Jeremy Jacquet", "Milos Kerkez", "Dominik Szoboszlai", "Treymaurice Nyoni", "Alexis Mac Allister", "Victor Munoz", "Alexander Isak", "Rio Ngumoha"] },
+  "2026-12-26|Hull City": { kit:"home", start:["Konstantinos Tzolakis", "Brooke Norton-Cuffy", "Semi Ajayi", "John Egan", "Nobel Mendy", "Sorba Thomas", "Matt Crooks", "Lucas Gourna-Douath", "Regan Slater", "Mohamed Belloumi", "Ilyas Ansah"] },
+  "2026-12-26|Bournemouth": { kit:"home", start:["Đorđe Petrović", "Adam Smith", "James Hill", "António Silva", "Adrien Truffert", "Alex Scott", "Tyler Adams", "Rayan", "Justin Kluivert", "Marcus Tavernier", "Eli Junior Kroupi"] },
+  "2026-12-26|Tottenham Hotspur": { kit:"home", start:["Antonin Kinsky", "Pedro Porro", "Jan Paul van Hecke", "Micky van de Ven", "Destiny Udogie", "Sandro Tonali", "Mateus Fernandes", "Mohammed Kudus", "James Maddison", "Luca Williams-Barnett", "Dominic Solanke"] },
+  "2026-12-26|Brentford": { kit:"home", start:["Ellery Balcombe", "Michael Kayode", "Kristoffer Ajer", "Sepp van den Berg", "Keane Lewis-Potter", "Vitaly Janelt", "Yehor Yarmoliuk", "Dango Ouattara", "Mikkel Damsgaard", "Jaidon Anthony", "Igor Thiago"] },
+  "2026-12-26|Ipswich Town": { kit:"home", start:["Christian Walton", "Abdoul Ouattara", "Issa Diop", "Dara O'Shea", "Leif Davis", "Azor Matusiwa", "Florentino Luis", "Saša Lukić", "Abdul Fatawu", "Jack Clarke", "Zian Flemming"] },
+  "2026-12-26|Brighton": { kit:"home", start:["Bart Verbruggen", "Ferdi Kadıoğlu", "Luka Vuskovic", "Pascal Struijk", "Olivier Boscagli", "Pascal Groß", "Chema Andrés", "Diego Gómez", "Jack Hinshelwood", "Maxime De Cuyper", "Charalampos Kostoulas"] },
+  "2026-12-26|Fulham": { kit:"home", start:["Bernd Leno", "Kenny Tete", "David Affengruber", "Calvin Bassey", "Timothy Castagne", "Manuel Ángel", "Harrison Reed", "Sander Berge", "Macaulay Zepa", "Alex Iwobi", "Rodrigo Muniz"] },
+  "2026-12-26|Sunderland": { kit:"away", start:["Robin Roefs", "Trai Hume", "Nordi Mukiele", "Kevin Danso", "Luke O'Nien", "Reinildo Mandava", "Noah Sadiki", "Jules Ahoka", "Habib Diarra", "Nilson Angulo", "Timur Tutierov"] },
+  "2026-12-26|Everton": { kit:"home", start:["Jordan Pickford", "Merlin Rohl", "James Tarkowski", "Jarrad Branthwaite", "Vitaliy Mykolenko", "Hayden Hackney", "Harrison Armstrong", "Tyler Dibling", "Kiernan Dewsbury-Hall", "Jack Grealish", "Thierno Barry"] },
+  "2026-12-26|Leeds United": { kit:"home", start:["James Trafford", "Nico Elvedi", "Tarik Muharemović", "James Justin", "Jayden Bogle", "Ilia Gruev", "Ao Tanaka", "Melvin Bard", "Sean Longstaff", "Harry Wilson", "Dominic Calvert-Lewin"] },
+  "2026-12-26|Aston Villa": { kit:"home", start:["Zion Suzuki", "Matty Cash", "Taylor Harwood-Bellis", "Tyrone Mings", "Ian Maatsen", "Boubacar Kamara", "Ross Barkley", "John McGinn", "Emiliano Buendía", "Johan Manzambi", "Nicolas Jackson"] },
   "2026-12-20|Manchester United": { kit:"away", start:["Senne Lammens", "Noussair Mazraoui", "Harry Maguire", "Luke Shaw", "Diogo Dalot", "Andrey Santos", "Kobbie Mainoo", "Mason Mount", "Bruno Fernandes", "Marcus Rashford", "Bryan Mbeumo"] },
   "2026-12-20|Arsenal": { kit:"home", start:["David Raya", "Ben White", "Ezri Konsa", "Gabriel Magalhães", "Piero Hincapié", "Bruno Guimarães", "Declan Rice", "Martin Ødegaard", "Noni Madueke", "Christos Tzolis", "Kai Havertz"] },
   "2026-12-20|Crystal Palace": { kit:"away", start:["Dean Henderson", "Jefferson Lerma", "Axel Disasi", "Chris Richards", "Ben Chilwell", "Daichi Kamada", "Óscar Mingueza", "Adam Wharton", "Darío Osorio", "Yéremy Pino", "Jean-Philippe Mateta"] },
@@ -7145,6 +7166,16 @@ const SEED_XI = {
 };
 
 const SEED_LINEUPS = {
+  "Arsenal": { confirmed:false, forDate:"2026-12-27", kit:"home", start:["David Raya", "Ben White", "William Saliba", "Gabriel Magalhães", "Piero Hincapié", "Bruno Guimarães", "Declan Rice", "Martin Ødegaard", "Noni Madueke", "Christos Tzolis", "Kai Havertz"] },
+  "Newcastle United": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["Lukas Hornicek", "Lewis Miley", "Malick Thiaw", "Dan Burn", "Lewis Hall", "Nico González", "Jacob Ramsey", "Jacob Murphy", "Joelinton", "Harvey Barnes", "Matias Fernandez-Pardo"] },
+  "Liverpool": { confirmed:true, forDate:"2026-12-26", start:["Alisson", "Jeremie Frimpong", "Joe Gomez", "Jeremy Jacquet", "Milos Kerkez", "Dominik Szoboszlai", "Treymaurice Nyoni", "Alexis Mac Allister", "Victor Munoz", "Alexander Isak", "Rio Ngumoha"] },
+  "Crystal Palace": { confirmed:false, forDate:"2026-12-27", kit:"home", start:["Dean Henderson", "Jefferson Lerma", "Axel Disasi", "Chris Richards", "Dwight McNeil", "Daichi Kamada", "Óscar Mingueza", "Adam Wharton", "Darío Osorio", "Yéremy Pino", "Eddie Nketiah"] },
+  "Nottingham Forest": { confirmed:false, forDate:"2026-12-27", kit:"away", start:["Matz Sels", "Jair Cunha", "Ousmane Diomande", "Murillo", "Daniel Muñoz", "Ibrahim Sangaré", "Xaver Schlager", "Luca Netz", "Dan Ndoye", "Morgan Gibbs-White", "Liam Delap"] },
+  "Manchester United": { confirmed:false, forDate:"2026-12-27", kit:"home", start:["Senne Lammens", "Noussair Mazraoui", "Harry Maguire", "Luke Shaw", "Diogo Dalot", "Andrey Santos", "Kobbie Mainoo", "Patrick Dorgu", "Bruno Fernandes", "Marcus Rashford", "Bryan Mbeumo"] },
+  "Chelsea": { confirmed:false, forDate:"2026-12-27", kit:"away", start:["Emiliano Martínez", "Marco Palestra", "Joshua Acheampong", "Maxence Lacroix", "Pep Chavarría", "Moisés Caicedo", "Roméo Lavia", "Cole Palmer", "Morgan Rogers", "Pedro Neto", "João Pedro"] },
+  "Coventry City": { confirmed:false, forDate:"2026-12-27", kit:"home", start:["Carl Rushworth", "Ethan Pinnock", "Aurele Amenda", "Bobby Thomas", "Caleb Yirenkyi", "Stephen Mfuni", "Victor Torp", "Milan van Ewijk", "Gustavo Hamer", "Brandon Thomas-Asante", "Jack Rudoni"] },
+  "Manchester City": { confirmed:true, forDate:"2026-12-26", start:["Gianluigi Donnarumma", "Abdukodir Khusanov", "Rúben Dias", "Marc Guéhi", "Joško Gvardiol", "Elliot Anderson", "Ayyoub Bouaddi", "Antoine Semenyo", "Enzo Fernández", "Jérémy Doku", "Erling Haaland"] },
+  "Hull City": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["Konstantinos Tzolakis", "Brooke Norton-Cuffy", "Semi Ajayi", "John Egan", "Nobel Mendy", "Sorba Thomas", "Matt Crooks", "Lucas Gourna-Douath", "Regan Slater", "Mohamed Belloumi", "Ilyas Ansah"] },
   "Bournemouth": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["Đorđe Petrović", "Adam Smith", "James Hill", "António Silva", "Adrien Truffert", "Alex Scott", "Tyler Adams", "Rayan", "Justin Kluivert", "Marcus Tavernier", "Eli Junior Kroupi"] },
   "Tottenham Hotspur": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["Antonin Kinsky", "Pedro Porro", "Jan Paul van Hecke", "Micky van de Ven", "Destiny Udogie", "Sandro Tonali", "Mateus Fernandes", "Mohammed Kudus", "James Maddison", "Luca Williams-Barnett", "Dominic Solanke"] },
   "Brentford": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["Ellery Balcombe", "Michael Kayode", "Kristoffer Ajer", "Sepp van den Berg", "Keane Lewis-Potter", "Vitaly Janelt", "Yehor Yarmoliuk", "Dango Ouattara", "Mikkel Damsgaard", "Jaidon Anthony", "Igor Thiago"] },
@@ -7155,16 +7186,6 @@ const SEED_LINEUPS = {
   "Everton": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["Jordan Pickford", "Merlin Rohl", "James Tarkowski", "Jarrad Branthwaite", "Vitaliy Mykolenko", "Hayden Hackney", "Harrison Armstrong", "Tyler Dibling", "Kiernan Dewsbury-Hall", "Jack Grealish", "Thierno Barry"] },
   "Leeds United": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["James Trafford", "Nico Elvedi", "Tarik Muharemović", "James Justin", "Jayden Bogle", "Ilia Gruev", "Ao Tanaka", "Melvin Bard", "Sean Longstaff", "Harry Wilson", "Dominic Calvert-Lewin"] },
   "Aston Villa": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["Zion Suzuki", "Matty Cash", "Taylor Harwood-Bellis", "Tyrone Mings", "Ian Maatsen", "Boubacar Kamara", "Ross Barkley", "John McGinn", "Emiliano Buendía", "Johan Manzambi", "Nicolas Jackson"] },
-  "Manchester United": { confirmed:true, forDate:"2026-12-20", kit:"away", start:["Senne Lammens", "Noussair Mazraoui", "Harry Maguire", "Luke Shaw", "Diogo Dalot", "Andrey Santos", "Kobbie Mainoo", "Mason Mount", "Bruno Fernandes", "Marcus Rashford", "Bryan Mbeumo"] },
-  "Arsenal": { confirmed:true, forDate:"2026-12-20", kit:"home", start:["David Raya", "Ben White", "Ezri Konsa", "Gabriel Magalhães", "Piero Hincapié", "Bruno Guimarães", "Declan Rice", "Martin Ødegaard", "Noni Madueke", "Christos Tzolis", "Kai Havertz"] },
-  "Crystal Palace": { confirmed:true, forDate:"2026-12-20", kit:"away", start:["Dean Henderson", "Jefferson Lerma", "Axel Disasi", "Chris Richards", "Ben Chilwell", "Daichi Kamada", "Óscar Mingueza", "Adam Wharton", "Darío Osorio", "Yéremy Pino", "Jean-Philippe Mateta"] },
-  "Nottingham Forest": { confirmed:true, forDate:"2026-12-20", kit:"home", start:["Matz Sels", "Jair Cunha", "Ousmane Diomande", "Nikola Milenković", "Daniel Muñoz", "Ibrahim Sangaré", "Xaver Schlager", "Luca Netz", "Dan Ndoye", "Morgan Gibbs-White", "Liam Delap"] },
-  "Liverpool": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["Alisson", "Dominik Szoboszlai", "Ronald Araújo", "Jeremy Jacquet", "Milos Kerkez", "Treymaurice Nyoni", "Alexis Mac Allister", "Bradley Barcola", "Florian Wirtz", "Cody Gakpo", "Alexander Isak"] },
-  "Manchester City": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["Gianluigi Donnarumma", "Abdukodir Khusanov", "Rúben Dias", "Marc Guéhi", "Joško Gvardiol", "Elliot Anderson", "Enzo Fernández", "Iliman Ndiaye", "Rayan Cherki", "Jérémy Doku", "Erling Haaland"] },
-  "Coventry City": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["Carl Rushworth", "Ethan Pinnock", "Aurele Amenda", "Bobby Thomas", "Caleb Yirenkyi", "Stephen Mfuni", "Victor Torp", "Milan van Ewijk", "Gustavo Hamer", "Brandon Thomas-Asante", "Jack Rudoni"] },
-  "Hull City": { confirmed:true, forDate:"2026-12-19", kit:"home", start:["Konstantinos Tzolakis", "Brooke Norton-Cuffy", "Semi Ajayi", "John Egan", "Nobel Mendy", "Lewie Coyle", "Lucas Gourna-Douath", "Regan Slater", "Matt Crooks", "Mohamed Belloumi", "Sorba Thomas"] },
-  "Newcastle United": { confirmed:true, forDate:"2026-12-19", kit:"away", start:["Lukas Hornicek", "Lewis Miley", "Malick Thiaw", "Dan Burn", "Lewis Hall", "Nico González", "Jacob Ramsey", "Jacob Murphy", "Joelinton", "Harvey Barnes", "Matias Fernandez-Pardo"] },
-  "Chelsea": { confirmed:true, forDate:"2026-12-12", kit:"away", start:["Emiliano Martínez", "Marco Palestra", "Joshua Acheampong", "Levi Colwill", "Pep Chavarría", "Moisés Caicedo", "Roméo Lavia", "Cole Palmer", "Morgan Rogers", "Pedro Neto", "Emanuel Emegha"] },
   "Sporting CP": { confirmed:true, forDate:"2026-11-25", kit:"home", start:["Kaique Pereira", "Iván Fresneda", "Eduardo Quaresma", "Gonçalo Inácio", "Maximiliano Araújo", "Issa Doumbia", "Sergi Altimira", "Silas Andersen", "Geny Catamo", "Luis Suárez", "Luis Guilherme"] },
   "AS Roma": { confirmed:true, forDate:"2026-11-03", kit:"away", start:["Devis Vásquez", "Gianluca Mancini", "Leonardo Balerdi", "Mario Hermoso", "Devyne Rensch", "Bryan Cristante", "Marten de Roon", "Wesley", "Rodrigo Mora", "Matías Soulé", "Donyell Malen"] },
 
@@ -7172,7 +7193,7 @@ const SEED_LINEUPS = {
     "Koke","Johnny Cardoso","Giuliano Simeone","Pablo Barrios","Ademola Lookman","Jonathan David"],
 };
 
-const LINEUP_SEED_VERSION = 36;
+const LINEUP_SEED_VERSION = 37;
 
 
 
