@@ -7168,14 +7168,14 @@ const SEED_XI = {
 };
 
 const SEED_LINEUPS = {
+  "Nottingham Forest": { confirmed:true, forDate:"2026-12-27", kit:"away", start:["Matz Sels", "Jair Cunha", "Ousmane Diomande", "Murillo", "Daniel Muñoz", "Ibrahim Sangaré", "Xaver Schlager", "Luca Netz", "Dan Ndoye", "Morgan Gibbs-White", "Liam Delap"] },
+  "Manchester United": { confirmed:true, forDate:"2026-12-27", kit:"home", start:["Senne Lammens", "Noussair Mazraoui", "Harry Maguire", "Luke Shaw", "Patrick Dorgu", "Youri Tielemans", "Kobbie Mainoo", "Mason Mount", "Bruno Fernandes", "Bryan Mbeumo", "Marcus Rashford"] },
   "Chelsea": { confirmed:true, forDate:"2026-12-27", kit:"away", start:["Emiliano Martínez", "Malo Gusto", "Joshua Acheampong", "Maxence Lacroix", "Pep Chavarría", "Moisés Caicedo", "Jordan Henderson", "Cole Palmer", "Morgan Rogers", "Pedro Neto", "João Pedro"] },
   "Coventry City": { confirmed:true, forDate:"2026-12-27", kit:"home", start:["Carl Rushworth", "Aurele Amenda", "Bobby Thomas", "Ethan Pinnock", "Milan van Ewijk", "Victor Torp", "Gustavo Hamer", "Stephen Mfuni", "Yann Gboho", "Tatsuhiro Sakamoto", "Sidiki Cherif"] },
   "Arsenal": { confirmed:false, forDate:"2026-12-27", kit:"home", start:["David Raya", "Ben White", "William Saliba", "Gabriel Magalhães", "Piero Hincapié", "Bruno Guimarães", "Declan Rice", "Martin Ødegaard", "Noni Madueke", "Christos Tzolis", "Kai Havertz"] },
   "Newcastle United": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["Lukas Hornicek", "Lewis Miley", "Malick Thiaw", "Dan Burn", "Lewis Hall", "Nico González", "Jacob Ramsey", "Jacob Murphy", "Joelinton", "Harvey Barnes", "Matias Fernandez-Pardo"] },
   "Liverpool": { confirmed:true, forDate:"2026-12-26", start:["Alisson", "Jeremie Frimpong", "Joe Gomez", "Jeremy Jacquet", "Milos Kerkez", "Dominik Szoboszlai", "Treymaurice Nyoni", "Alexis Mac Allister", "Victor Munoz", "Alexander Isak", "Rio Ngumoha"] },
   "Crystal Palace": { confirmed:false, forDate:"2026-12-27", kit:"home", start:["Dean Henderson", "Jefferson Lerma", "Axel Disasi", "Chris Richards", "Dwight McNeil", "Daichi Kamada", "Óscar Mingueza", "Adam Wharton", "Darío Osorio", "Yéremy Pino", "Eddie Nketiah"] },
-  "Nottingham Forest": { confirmed:false, forDate:"2026-12-27", kit:"away", start:["Matz Sels", "Jair Cunha", "Ousmane Diomande", "Murillo", "Daniel Muñoz", "Ibrahim Sangaré", "Xaver Schlager", "Luca Netz", "Dan Ndoye", "Morgan Gibbs-White", "Liam Delap"] },
-  "Manchester United": { confirmed:false, forDate:"2026-12-27", kit:"home", start:["Senne Lammens", "Noussair Mazraoui", "Harry Maguire", "Luke Shaw", "Diogo Dalot", "Andrey Santos", "Kobbie Mainoo", "Patrick Dorgu", "Bruno Fernandes", "Marcus Rashford", "Bryan Mbeumo"] },
   "Manchester City": { confirmed:true, forDate:"2026-12-26", start:["Gianluigi Donnarumma", "Abdukodir Khusanov", "Rúben Dias", "Marc Guéhi", "Joško Gvardiol", "Elliot Anderson", "Ayyoub Bouaddi", "Antoine Semenyo", "Enzo Fernández", "Jérémy Doku", "Erling Haaland"] },
   "Hull City": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["Konstantinos Tzolakis", "Brooke Norton-Cuffy", "Semi Ajayi", "John Egan", "Nobel Mendy", "Sorba Thomas", "Matt Crooks", "Lucas Gourna-Douath", "Regan Slater", "Mohamed Belloumi", "Ilyas Ansah"] },
   "Bournemouth": { confirmed:true, forDate:"2026-12-26", kit:"home", start:["Đorđe Petrović", "Adam Smith", "James Hill", "António Silva", "Adrien Truffert", "Alex Scott", "Tyler Adams", "Rayan", "Justin Kluivert", "Marcus Tavernier", "Eli Junior Kroupi"] },
@@ -7195,7 +7195,7 @@ const SEED_LINEUPS = {
     "Koke","Johnny Cardoso","Giuliano Simeone","Pablo Barrios","Ademola Lookman","Jonathan David"],
 };
 
-const LINEUP_SEED_VERSION = 38;
+const LINEUP_SEED_VERSION = 39;
 
 
 
