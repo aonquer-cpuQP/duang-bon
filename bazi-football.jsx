@@ -513,9 +513,10 @@ const readJson = async (key, fallback) => {
 };
 
 const RENAME = { "แมนยู":"Manchester United", "แมนฯซิตี้":"Manchester City" };
-const PRESET_VERSION = 28;   // เพิ่มเลขนี้ทุกครั้งที่เพิ่มทีมสำเร็จรูป
+const PRESET_VERSION = 29;   // เพิ่มเลขนี้ทุกครั้งที่เพิ่มทีมสำเร็จรูป
                              // 23 = Pochettino คุมแมนยู · 24 = Thomas Frank คุมพาเลซ + แก้วันเกิด ผจก. 3 คน · 27 = แก้สีชุดเยือน Fulham
                              // 28 = Sone Aluko รักษาการอิปสวิช · เพิ่ม Macaulay Zepa (ฟูแล่ม) · แก้สีชุดเยือน Sunderland
+                             // 29 = แก้สีชุดที่สาม Nottingham Forest เป็นฟ้าอ่อน
 const IDX = "bazi:index";
 const teamKey = (slug) => "bazi:team:" + slug;
 const OLD = "manutd-bazi-v1";
@@ -529,7 +530,7 @@ const KIT_DB = {
   "Arsenal": { home:["แดง-แขนขาว","fire","#C8102E"], away:["น้ำเงินเข้ม-ลายกราฟิก","water","#1B2A4A"], third:["เหลืองอ่อน","earth","#E8DFA0"] },
   "Liverpool": { home:["แดงเพลิง","fire","#C8102E"], away:["ขาว-เทา","metal","#E4E2DD"], third:["เขียวมิ้นต์","wood","#5CC9A7"] },
   "Manchester United": { home:["แดง","fire","#DA291C"], away:["น้ำเงินไฟฟ้า","water","#1F6FEB"], third:["ขาวขลิบแดง-น้ำเงิน","metal","#F2EFE9"] },
-  "Nottingham Forest": { home:["แดง","fire","#DD0000"], away:["เขียวเข้ม-ไหล่แดง","wood","#14452F"], third:["ส้ม/ฟ้าพาสเทล","fire","#E8804A"] },
+  "Nottingham Forest": { home:["แดง","fire","#DD0000"], away:["เขียวเข้ม-ไหล่แดง","wood","#14452F"], third:["ฟ้าอ่อน-ลายคลื่นขาว","water","#A9D3EA"] },
   "Bournemouth": { home:["ลายทางแดง-ดำ","fire","#B50E12"], away:["ม่วง-ลายเรขาคณิต","fire","#5B2A6B"], third:["ครีมขลิบดำ-ทอง","earth","#E8DCC0"] },
   "Brentford": { home:["ลายทางแดง-ขาว","fire","#D20000"], away:["กรมท่าลายเข้ม","water","#1C2740"], third:["เขียวเข้มขลิบมิ้นต์","wood","#174630"] },
   "Manchester City": { home:["ฟ้าอ่อน","water","#6CABDD"], away:["ดำ-ขลิบเมทัลลิก","water","#1A1A1A"], third:["เขียวสะท้อนแสง/เทา","wood","#A6E22E"] },
@@ -560,6 +561,7 @@ const KIT_DB = {
 const KIT_FIXES = {
   "Fulham": { away:["ดำ/น้ำเงินเหลือบน้ำมัน","water","#14161A"] },
   "Sunderland": { away:["ขาว-เทา ลายกราฟิก","metal","#EDEBE6"] },   // 28 = ชุดเยือน 2026/27 จริงคือชมพู-ดำ (safc.com + ESPN)
+  "Nottingham Forest": { third:["ส้ม/ฟ้าพาสเทล","fire","#E8804A"] },   // 29 = ชุดที่สาม 2026/27 จริงคือฟ้าอ่อน ลายคลื่นขาว (nottinghamforest.co.uk + footyheadlines)
 };
 const fixKits = (t) => {
   const fx = KIT_FIXES[t.name], now = kitsFor(t.name);
