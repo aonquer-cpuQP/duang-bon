@@ -2216,6 +2216,8 @@ function MatchSummary({ A, B, V, gap, day, local, fx, results, cA, cB, ready }) 
       </table>
     </Card>
 
+    <Lek7Card A={A} B={B} date={(local && local.date) || fx.date} cA={cA} cB={cB} />
+
     {/* ── ตาราง 2: คาดผลจากราคาต่อรอง ── */}
     {tg && (
       <Card title={mg ? "คาดผลจากราคาต่อรอง" : "คาดผลจากสถิติ"} note={mg ? `ค่าต๋ง ${(mp.margin * 100).toFixed(1)}% ตัดแล้ว` : "ไม่มีราคาตลาด"}>
@@ -7901,6 +7903,138 @@ function BaseCard({ b, hName, aName, cA, cB, mFav, omenFav }) {
   );
 }
 
+/* ═══════════ เลข 7 ตัว (ทดลอง) — แสดงผลอย่างเดียว ═══════════
+   ไม่เข้าคะแนนรวมดวง ไม่นับเป็นเสียงของศาสตร์ และไม่แตะราคาตลาดหรือสกอร์ · ตัดสินตอนจบฤดูกาล
+   คะแนนต่อคน = ภพปีจรตามอายุย่าง (ภพเสีย −1) + กำลังฐาน 4 + คู่ดาวระหว่างดาวปีจรกับดาวประจำวันแข่ง
+   สูตรล็อกไว้เมื่อ 28 ธ.ค. 2569 ห้ามปรับจนจบฤดูกาล
+   ย้อนทดสอบก่อนใส่แอป: ทายถูกราว 50% ไม่ต่างจากสุ่ม และแพ้ทั้งตลาดกับการทายเจ้าบ้านทุกนัด */
+const LEK7_LIVE_FROM = "2026-12-28";
+const LEK7_HOUSE = ["อัตตะ","หินะ","ธนัง","ปิตา","มาตา","โภคา","มัชฌิมา","ตนุ","กดุมภะ","สหัชชะ","พันธุ","ปุตตะ","อริ","ปัตนิ",
+  "มรณะ","ศุภะ","กัมมะ","ลาภะ","พยายะ","ทาสา","ทาสี"];
+const LEK7_BAD = new Set(["หินะ","อริ","มรณะ","พยายะ","ทาสา","ทาสี"]);
+const LEK7_POWER = { 3:-1,4:-1,5:-0.5,6:-0.5,7:-1,8:-1,9:0.5,10:-1,11:1,12:-1,13:1,14:1,15:0.5,16:1,17:0.5,18:1,19:1,20:-1.5,21:0.5 };
+/* คู่ดาว: มิตร +1 · ศัตรู −1 · สมพลหรือธาตุเดียวกัน +0.5 (คู่ 2–5 เป็นทั้งศัตรูและธาตุดิน จึงรวมเป็น −0.5) */
+const LEK7_PAIR = { "15":1,"24":1,"36":1, "13":-1,"67":-1,"25":-0.5, "16":0.5,"35":0.5,"47":0.5,"46":0.5,"17":0.5 };
+/* ปีจันทรคติไทยนับจากขึ้น 1 ค่ำ เดือน 5 เริ่ม 30 มี.ค. 1930 · 0 = ปกติ 354 วัน 1 = อธิกวาร 355 2 = อธิกมาส 384 */
+const LEK7_YEARS = "02102012020021020210201200202102012020120021020210200212002102021020120020210201202012";
+const lekWrap = (n) => ((n - 1) % 7 + 7) % 7 + 1;
+const lekMemo = {};
+function lek7Base(b) {
+  if (lekMemo[b] !== undefined) return lekMemo[b];
+  const m = String(b || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return (lekMemo[b] = null);
+  const t = Date.UTC(+m[1], +m[2]-1, +m[3]);
+  let left = Math.round((t - Date.UTC(1930, 2, 30)) / 864e5), i = 0;
+  const len = (k) => ({ 0:354, 1:355, 2:384 })[LEK7_YEARS[k]];
+  while (i < LEK7_YEARS.length && left >= len(i)) left -= len(i++);
+  if (left < 0 || i >= LEK7_YEARS.length) return (lekMemo[b] = null);
+  const y = LEK7_YEARS[i];
+  const months = [[5,29],[6,30],[7, y === "1" ? 30 : 29],[8,30], ...(y === "2" ? [[8,30]] : []),
+    [9,29],[10,30],[11,29],[12,30],[1,29],[2,30],[3,29],[4,30]];
+  let k = 0; while (left >= months[k][1]) left -= months[k++][1];
+  const animal = +m[2] <= 4 && months[k][0] < 5 ? +m[1] - 1 : +m[1];   /* ปีนักษัตรเปลี่ยนขึ้น 1 ค่ำ เดือน 5 */
+  const start = [new Date(t).getUTCDay() + 1, lekWrap(months[k][0]), lekWrap(((animal - 2008) % 12 + 12) % 12 + 1)];
+  const star = start.flatMap(n => Array.from({ length:7 }, (_, j) => lekWrap(n + j)));
+  return (lekMemo[b] = { start, star, power: Array.from({ length:7 }, (_, j) => star[j] + star[7+j] + star[14+j]) });
+}
+function lek7Score(b, date) {
+  const c = lek7Base(b);
+  if (!c || !date) return null;
+  const age = +date.slice(0,4) - +b.slice(0,4) - (date.slice(5) < b.slice(5) ? 1 : 0);
+  if (age < 0) return null;
+  const i = age % 21, star = c.star[i], power = c.power[i % 7], house = LEK7_HOUSE[i];
+  const dayStar = new Date(date + "T12:00:00Z").getUTCDay() + 1;
+  const year = (LEK7_BAD.has(house) ? -1 : 0) + LEK7_POWER[power];
+  const dayW = LEK7_PAIR[[star, dayStar].sort().join("")] || 0;
+  return { house, star, power, dayStar, year, dayW, w: year + dayW };
+}
+function lek7Team(players, date) {
+  const rows = players.map(p => ({ p, r:lek7Score(p.b, date) })).filter(x => x.r);
+  const avg = (f) => rows.length ? rows.reduce((a, x) => a + f(x.r), 0) / rows.length : 0;
+  return { rows, year:avg(r => r.year), dayW:avg(r => r.dayW), w:avg(r => r.w) };
+}
+/* ความแม่นย้อนหลัง ใช้ตัวจริงของนัดนั้นเท่านั้น เทียบตลาดกับทายเจ้าบ้านในนัดชุดเดียวกัน */
+function lek7Record(book, cache) {
+  const blank = () => ({ n:0, draw:0, tie:0, hit:0, home:0, mkN:0, mk:0 });
+  const out = { live:blank(), past:blank() };
+  for (const g of book.games) {
+    const T = [g.home, g.away].map(name => {
+      const slug = slugify(name), h = LINEUP_HIST[g.date + "|" + slug];
+      if (!h) return null;
+      const t = lek7Team(h.start.map(id => (cache[slug] || []).find(p => p.id === id)).filter(p => p && p.pos !== "ผจก."), g.date);
+      return t.rows.length >= 9 ? t : null;
+    });
+    if (!T[0] || !T[1]) continue;
+    const o = out[g.date >= LEK7_LIVE_FROM ? "live" : "past"], y = Math.sign(+g.hg - +g.ag), d = T[0].w - T[1].w;
+    if (!y) { o.draw++; continue; }
+    if (Math.abs(d) < 1e-9) { o.tie++; continue; }
+    o.n++; o.hit += Math.sign(d) === y ? 1 : 0; o.home += y > 0 ? 1 : 0;
+    const mp = marketProbs(ODDS_BY.get(g.date + "|" + g.home));
+    if (mp) { o.mkN++; o.mk += (mp.pH >= mp.pA ? 1 : -1) === y ? 1 : 0; }
+  }
+  return out;
+}
+
+function Lek7Card({ A, B, date, cA, cB }) {
+  const [a, b] = useMemo(() => [A, B].map(S => lek7Team(S.field.map(x => x.p), date)), [A, B, date]);
+  if (!a.rows.length || !b.rows.length) return null;
+  const d = a.w - b.w, side = Math.abs(d) < 1e-9 ? 0 : Math.sign(d);
+  const list = (S, t, c) => (
+    <div className="mt-2">
+      <p className="text-[12px]" style={{ color:c }}>{S.team.name}</p>
+      <table className="w-full"><tbody>
+        {t.rows.slice().sort((x, y) => y.r.w - x.r.w).map(({ p, r }) => (
+          <tr key={p.id}><TD>{p.n || p.th}</TD>
+            <TD right color="var(--muted)">{r.house} · {STAR_TH[r.star - 1]} · {r.power}</TD>
+            <TD right>{sgn(r.w, 1)}</TD></tr>
+        ))}
+      </tbody></table>
+    </div>
+  );
+  return (
+    <Card title="เลข 7 ตัว (ทดลอง)" note="ไม่นับรวมคะแนนดวง">
+      <table className="w-full">
+        <thead><tr><TH></TH><TH right w="62px"><span style={{ color:cA }}>{teamCode(A.team.name)}</span></TH>
+          <TH right w="62px"><span style={{ color:cB }}>{teamCode(B.team.name)}</span></TH></tr></thead>
+        <tbody>
+          <tr><TD>ภพและกำลังปีจร</TD><TD right>{sgn(a.year)}</TD><TD right>{sgn(b.year)}</TD></tr>
+          <tr><TD>คู่ดาวกับวัน{DOW_TH[a.rows[0].r.dayStar - 1]}</TD><TD right>{sgn(a.dayW)}</TD><TD right>{sgn(b.dayW)}</TD></tr>
+          <tr><TD strong>รวม</TD><TD right strong color={side > 0 ? cA : undefined}>{sgn(a.w)}</TD>
+            <TD right strong color={side < 0 ? cB : undefined}>{sgn(b.w)}</TD></tr>
+        </tbody>
+      </table>
+      <p className="text-[12px] mt-2 leading-relaxed" style={{ color:"var(--muted)" }}>
+        ดูประกอบเท่านั้น ย้อนทดสอบแล้วแม่นราวครึ่งเดียว ไม่ต่างจากเดาสุ่ม · ดูสถิติได้ที่แท็บสถิติ
+      </p>
+      <details className="mt-2">
+        <summary className="text-[13px] py-2 select-none" style={{ color:"var(--accent)" }}>ดูรายคน</summary>
+        {list(A, a, cA)}{list(B, b, cB)}
+      </details>
+    </Card>
+  );
+}
+
+function Lek7RecordCard({ results, cache }) {
+  const r = useMemo(() => lek7Record(leagueBook(results), cache), [results, cache]);
+  const cell = (k, n) => n ? `${k}/${n} (${pct(k / n)})` : "—";
+  const L = r.live, P = r.past;
+  return (
+    <Card title="ความแม่นของเลข 7 ตัว (ทดลอง)" note="ไม่นับนัดเสมอ">
+      <table className="w-full">
+        <thead><tr><TH></TH><TH right w="104px">ตั้งแต่ 28 ธ.ค.</TH><TH right w="104px">ก่อนหน้า</TH></tr></thead>
+        <tbody>
+          <tr><TD strong>เลข 7 ตัว</TD><TD right strong>{cell(L.hit, L.n)}</TD><TD right>{cell(P.hit, P.n)}</TD></tr>
+          <tr><TD>ตลาด</TD><TD right>{cell(L.mk, L.mkN)}</TD><TD right>{cell(P.mk, P.mkN)}</TD></tr>
+          <tr><TD>ทายเจ้าบ้านทุกนัด</TD><TD right>{cell(L.home, L.n)}</TD><TD right>{cell(P.home, P.n)}</TD></tr>
+        </tbody>
+      </table>
+      <p className="text-[12px] mt-2.5 leading-relaxed" style={{ color:"var(--muted)" }}>
+        นับเฉพาะนัดที่มีตัวจริงทั้งสองทีม · เดาสุ่มได้ 50% · ไม่เข้าคะแนนรวม รอตัดสินตอนจบฤดูกาล
+      </p>
+    </Card>
+  );
+}
+
 function BaseRecordCard({ results }) {
   const r = useMemo(() => baseRecord(leagueBook(results)), [results]);
   const cell = (k, n) => n ? `${k}/${n} (${pct(k / n)})` : "—";
@@ -8567,6 +8701,8 @@ function StatsTab({ teams, fx, cache = {}, results, ratings = [], cards = [], on
       <AccuracyPanel predictions={predictions} onRemovePredict={onRemovePredict} />
 
       <BaseRecordCard results={results} />
+
+      <Lek7RecordCard results={results} cache={cache} />
 
       {ranked.length > 0 && (
         <Card title="ตาราง Elo" note={`จาก ${results.length} นัด · เริ่มต้น ${ELO_START}`}>
