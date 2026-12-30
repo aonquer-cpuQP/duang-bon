@@ -6,7 +6,7 @@
   python3 -I tools/duang.py prematch-odds               ราคาก่อนเตะจาก fixtures.csv (มักอัพเดทช้า)
   python3 -I tools/duang.py results [--days 10]         ผล + ราคาปิด + เตะมุม/ใบ + เก็บตัวจริงเป็นประวัติรายนัด
   python3 -I tools/duang.py round-status                รอบล่าสุดจบครบหรือยัง
-  python3 -I tools/duang.py set-lineup --team T --date วันสนาม --kit home|away|third --players "a;b;...(11)" [--predicted]
+  python3 -I tools/duang.py set-lineup --team T --date วันสนาม --kit home|away|third|none --players "a;b;...(11)" [--predicted]
 
 เวลา: livescore /0 ให้ Esd เป็น UTC · วันสนาม (คีย์ SEED_*) = วันที่ UTC เพราะพรีเมียร์ลีกเตะ 11:00–20:15 UTC
 เสมอ · FIXTURES ในแอปเก็บเวลาไทย = UTC+7 (ไทยไม่มีเวลาออมแสง)
@@ -203,11 +203,12 @@ def cmd_results(a):
     la, lb = span(s, "LINEUPS")
     for e in evs:
         for t in (e["home"], e["away"]):
-            m = re.search(r'\n?  "%s": \{ confirmed:true, forDate:"%s", kit:"(\w+)", start:(\[[^\]]*\]) \},'
+            m = re.search(r'\n?  "%s": \{ confirmed:true, forDate:"%s", (?:kit:"(\w+)", )?start:(\[[^\]]*\]) \},'
                           % (re.escape(t), e["venue"]), s[la:lb])
             k = f'"{e["venue"]}|{t}"'
             if m and k not in s[xa:xb]:
-                s = s[:xa] + f'  {k}: {{ kit:"{m.group(1)}", start:{m.group(2)} }},\n' + s[xa:]
+                kit = f'kit:"{m.group(1)}", ' if m.group(1) else ""   # ยังไม่ยืนยันสีเสื้อ = ไม่ใส่ kit
+                s = s[:xa] + f'  {k}: {{ {kit}start:{m.group(2)} }},\n' + s[xa:]
                 moved += 1
                 xa, xb = span(s, "XI"); la, lb = span(s, "LINEUPS")
 
@@ -264,13 +265,13 @@ def cmd_set_lineup(a):
         for n in bad:
             print(f"  ไม่พบ {n!r} · ใกล้เคียง: {difflib.get_close_matches(n, pool, n=3, cutoff=0.5)}")
         sys.exit(2)
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.date) or a.kit not in ("home", "away", "third"):
-        sys.exit("--date ต้องเป็นวันสนาม YYYY-MM-DD และ --kit ต้องเป็น home/away/third")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", a.date) or a.kit not in ("home", "away", "third", "none"):
+        sys.exit("--date ต้องเป็นวันสนาม YYYY-MM-DD และ --kit ต้องเป็น home/away/third (none = ยังไม่ยืนยันสีเสื้อ)")
     la, lb = span(s, "LINEUPS")
     body = re.sub(r'  "%s": \{[^\n]*\},\n' % re.escape(a.team), "", s[la:lb] + "\n")[:-1]
     q = ", ".join(f'"{n}"' for n in names)
     line = (f'  "{a.team}": {{ confirmed:{"false" if a.predicted else "true"}, forDate:"{a.date}", '
-            f'kit:"{a.kit}", start:[{q}] }},\n')
+            + ("" if a.kit == "none" else f'kit:"{a.kit}", ') + f'start:[{q}] }},\n')
     save(s[:la] + line + body + s[lb:])
     print(f'บันทึกตัวจริง {a.team} วันสนาม {a.date} ชุด{a.kit} ({"คาดการณ์" if a.predicted else "ประกาศแล้ว"})')
 
