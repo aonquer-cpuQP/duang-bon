@@ -513,11 +513,12 @@ const readJson = async (key, fallback) => {
 };
 
 const RENAME = { "แมนยู":"Manchester United", "แมนฯซิตี้":"Manchester City" };
-const PRESET_VERSION = 30;   // เพิ่มเลขนี้ทุกครั้งที่เพิ่มทีมสำเร็จรูป
+const PRESET_VERSION = 31;   // เพิ่มเลขนี้ทุกครั้งที่เพิ่มทีมสำเร็จรูป
                              // 23 = Pochettino คุมแมนยู · 24 = Thomas Frank คุมพาเลซ + แก้วันเกิด ผจก. 3 คน · 27 = แก้สีชุดเยือน Fulham
                              // 28 = Sone Aluko รักษาการอิปสวิช · เพิ่ม Macaulay Zepa (ฟูแล่ม) · แก้สีชุดเยือน Sunderland
                              // 29 = แก้สีชุดที่สาม Nottingham Forest เป็นฟ้าอ่อน
                              // 30 = เพิ่ม Chizaram Ezenwata (เชลซี)
+                             // 31 = แก้สีชุดที่สาม Brentford เป็นเหลือง · แก้วันเกิด Leif Davis 31 ธ.ค. 1999 (premierleague.com + ESPN)
 const IDX = "bazi:index";
 const teamKey = (slug) => "bazi:team:" + slug;
 const OLD = "manutd-bazi-v1";
@@ -533,7 +534,7 @@ const KIT_DB = {
   "Manchester United": { home:["แดง","fire","#DA291C"], away:["น้ำเงินไฟฟ้า","water","#1F6FEB"], third:["ขาวขลิบแดง-น้ำเงิน","metal","#F2EFE9"] },
   "Nottingham Forest": { home:["แดง","fire","#DD0000"], away:["เขียวเข้ม-ไหล่แดง","wood","#14452F"], third:["ฟ้าอ่อน-ลายคลื่นขาว","water","#A9D3EA"] },
   "Bournemouth": { home:["ลายทางแดง-ดำ","fire","#B50E12"], away:["ม่วง-ลายเรขาคณิต","fire","#5B2A6B"], third:["ครีมขลิบดำ-ทอง","earth","#E8DCC0"] },
-  "Brentford": { home:["ลายทางแดง-ขาว","fire","#D20000"], away:["กรมท่าลายเข้ม","water","#1C2740"], third:["เขียวเข้มขลิบมิ้นต์","wood","#174630"] },
+  "Brentford": { home:["ลายทางแดง-ขาว","fire","#D20000"], away:["กรมท่าลายเข้ม","water","#1C2740"], third:["เหลืองขลิบดำ","earth","#F2D21B"] },
   "Manchester City": { home:["ฟ้าอ่อน","water","#6CABDD"], away:["ดำ-ขลิบเมทัลลิก","water","#1A1A1A"], third:["เขียวสะท้อนแสง/เทา","wood","#A6E22E"] },
   "Chelsea": { home:["น้ำเงินเข้มขลิบฟ้า","water","#034694"], away:["ดำ-ขลิบทอง","water","#1A1A1A"], third:["ขาว/ชมพูอ่อน","metal","#F5EFEF"] },
   "Everton": { home:["น้ำเงิน","water","#003399"], away:["เทา/ดำ ดีไซน์เฉียง","metal","#6E7175"], third:["ขาวขลิบน้ำเงิน","metal","#F0F2F5"] },
@@ -563,6 +564,7 @@ const KIT_FIXES = {
   "Fulham": { away:["ดำ/น้ำเงินเหลือบน้ำมัน","water","#14161A"] },
   "Sunderland": { away:["ขาว-เทา ลายกราฟิก","metal","#EDEBE6"] },   // 28 = ชุดเยือน 2026/27 จริงคือชมพู-ดำ (safc.com + ESPN)
   "Nottingham Forest": { third:["ส้ม/ฟ้าพาสเทล","fire","#E8804A"] },   // 29 = ชุดที่สาม 2026/27 จริงคือฟ้าอ่อน ลายคลื่นขาว (nottinghamforest.co.uk + footyheadlines)
+  "Brentford": { third:["เขียวเข้มขลิบมิ้นต์","wood","#174630"] },   // 31 = ชุดที่สาม 2026/27 จริงคือเหลืองขลิบดำ (footyheadlines + footballshirtculture + footballfashion)
 };
 const fixKits = (t) => {
   const fx = KIT_FIXES[t.name], now = kitsFor(t.name);
@@ -962,7 +964,7 @@ const PRESETS = {
     ["Kjell Scherpen","GK","2000-01-23"],
     ["Kayne Van Oevelen","GK","2003-08-08","v"],
     ["Darnell Furlong","DF","1995-10-31"],
-    ["Leif Davis","DF","1999-12-07"],
+    ["Leif Davis","DF","1999-12-31","w"],
     ["Cédric Kipré","DF","1996-12-09","v"],
     ["Issa Diop","DF","1997-01-09"],
     ["Jacob Greaves","DF","2000-09-19"],
